@@ -3,18 +3,19 @@
   <nav aria-label="Navigazione principale">
     <a routerLink="/" fragment="about">Chi sono</a>
     <a routerLink="/projects">Progetti</a>
-    <a class="nav-contact" href="mailto:ciao@example.com"
-      >Contattami <span aria-hidden="true">↗</span></a
-    >
+    <a class="nav-contact" [href]="contactHref">Contattami <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow"><span class="status-dot"></span> DISPONIBILE PER NUOVE OPPORTUNITÀ</p>
+    <p class="eyebrow">
+      <span class="status-dot"></span> Disponibile da subito · Full remote o ibrido
+    </p>
     <div class="hero-title-row">
       <h1 id="hero-title">
-        Ciao, sono <span>{{ ownerName }}.</span><br />Creo esperienze digitali.
+        <span>{{ ownerName }}</span>, sviluppatore web che trasforma idee in prodotti che
+        funzionano.
       </h1>
       <div class="hero-decoration" aria-hidden="true">
         <div class="orbit orbit-one"></div>
@@ -23,33 +24,36 @@
         <div class="orbit-core"><span class="orbit-star">✳</span></div>
         <span class="orbit-label label-one">CODING</span>
         <span class="orbit-label label-two">DESIGN</span>
-        <span class="orbit-label label-three">CURIOSITÀ</span>
+        <span class="orbit-label label-three">PROBLEM SOLVING</span>
       </div>
     </div>
     <p class="hero-copy">
-      Sono uno sviluppatore web appassionato di tecnologia e di prodotti semplici da usare. Questo è
-      il mio spazio per raccontare cosa so fare e cosa sto imparando.
+      Sviluppo interfacce web veloci, accessibili e curate con Angular e TypeScript. Lavoro bene in
+      team, imparo in fretta e porto i progetti dal design al rilascio. Qui trovi cosa ho costruito
+      e come lavoro.
     </p>
     <div class="hero-actions">
       <a class="button button-primary" routerLink="/projects"
-        >Guarda i miei progetti <span aria-hidden="true">↗</span></a
+        >Vedi i miei progetti <span aria-hidden="true">↗</span></a
       >
-      <a class="button button-secondary" href="mailto:ciao@example.com">Scrivimi</a>
+      <a class="button button-secondary" [href]="contactHref">Parliamone</a>
     </div>
     <div class="hero-note">
-      <span class="note-line"></span> Basato in Italia · Disponibile da remoto
+      <span class="note-line"></span>Pisa, Italia · Full remote o ibrido · Disponibile anche per relocation
     </div>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-title">
-    <div class="section-kicker">01 / UN PO' DI CONTESTO</div>
+    <div class="section-kicker">01 / CHI SONO</div>
     <div class="about-content">
-      <h2 id="about-title">Tecnologia, <span>con un tocco umano.</span></h2>
+      <h2 id="about-title">Codice solido, <span>comunicazione chiara.</span></h2>
       <p>
-        Mi piace trasformare idee in prodotti web veloci, accessibili e curati. Qui puoi raccontare
-        il tuo percorso, le tecnologie che usi e il tipo di problemi che ami risolvere.
+        Sono uno sviluppatore frontend e project manager con {{ experienceYears }} anni di esperienza nel campo
+        informatico. Porto le idee dal design al rilascio con interfacce veloci, accessibili e
+        curate, e lavoro volentieri a stretto contatto con designer, product e backend. Mi piace
+        risolvere problemi complessi con soluzioni scalabili nel tempo e semplici da manutenere.
       </p>
-      <div class="skills" aria-label="Tecnologie">
+      <div class="skills" aria-label="Competenze tecniche">
         <span>Angular</span><span>TypeScript</span><span>HTML &amp; CSS</span
         ><span>Module Federation</span>
       </div>
@@ -59,7 +63,7 @@
   <section class="work" aria-labelledby="work-title">
     <div class="work-heading">
       <div>
-        <div class="section-kicker">02 / LAVORI SCELTI</div>
+        <div class="section-kicker">02 / PROGETTI</div>
         <h2 id="work-title">Progetti <span>selezionati.</span></h2>
       </div>
       <a class="text-link" routerLink="/projects"
@@ -68,14 +72,14 @@
     </div>
     <router-outlet />
     <p class="federation-note">
-      <span aria-hidden="true">✳</span> Questa sezione viene caricata come micro frontend
-      indipendente.
+      <span aria-hidden="true">✳</span> Questa sezione è un micro frontend indipendente, caricato a
+      runtime con Module Federation.
     </p>
   </section>
 </main>
 
 <footer class="site-footer">
   <a class="wordmark" routerLink="/">portfolio<span>.</span></a>
-  <span>Progettato e sviluppato con curiosità.</span>
-  <a href="mailto:ciao@example.com">Parliamone <span aria-hidden="true">↗</span></a>
+  <span>Progettato e sviluppato da {{ ownerName }}.</span>
+  <a [href]="contactHref">Parliamone <span aria-hidden="true">↗</span></a>
 </footer>
