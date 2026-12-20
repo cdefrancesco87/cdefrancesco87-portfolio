@@ -1,12 +1,30 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { signal } from '@angular/core';
 import { App, CAREER_START_YEAR, CONTACT_EMAIL, OWNER_NAME } from './app';
+import { SiteDataService } from './site-data/site-data.service';
+import { SiteDataState } from './site-data/site-data.types';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        {
+          provide: SiteDataService,
+          useValue: {
+            state: signal<SiteDataState>({
+              status: 'loaded',
+              data: {
+                openToWork: true,
+                contentful: { total: 0, items: [], includes: { entries: [], assets: [] } },
+                lastUpdated: '2026-01-01T00:00:00.000Z',
+              },
+            }),
+          },
+        },
+      ],
     }).compileComponents();
   });
 
@@ -21,6 +39,9 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(`${OWNER_NAME},`);
+    expect(compiled.querySelector('.open-to-work-badge')?.textContent).toContain(
+      'Disponibile da subito',
+    );
     expect(compiled.querySelector('.about-content p')?.textContent).toContain(
       `${new Date().getFullYear() - CAREER_START_YEAR} anni di esperienza nel campo informatico`,
     );

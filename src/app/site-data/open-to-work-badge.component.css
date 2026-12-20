@@ -1,0 +1,24 @@
+:host {
+  display: contents;
+}
+
+.open-to-work-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 0.0625rem solid #79b89a;
+  border-radius: 999rem;
+  padding: 0.25rem 0.5rem;
+  color: #397454;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: #79b89a;
+  box-shadow: 0 0 0 0.25rem #79b89a22;
+}

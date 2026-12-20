@@ -1,0 +1,35 @@
+@let siteDataState = state();
+@switch (siteDataState.status) {
+  @case ('loading') {
+    <p class="contentful-status" role="status">Caricamento contenuti…</p>
+  }
+  @case ('error') {
+    <p class="contentful-status" role="alert">Contenuti non disponibili al momento.</p>
+  }
+  @case ('loaded') {
+    @if (siteDataState.data.contentful.items.length > 0) {
+      @let entries = includedEntries();
+      @let assets = includedAssets();
+      <div class="contentful-content" aria-live="polite">
+        @for (entry of siteDataState.data.contentful.items; track entry.id) {
+          <article class="contentful-entry">
+            <h3>{{ heading(entry, entries, assets) }}</h3>
+            <dl>
+              @for (field of fields(entry, entries, assets); track field.name) {
+                <dt>{{ field.name }}</dt>
+                <dd>
+                  @if (field.value) {
+                    <span>{{ field.value }}</span>
+                  }
+                  @for (image of field.images; track image.url) {
+                    <img [src]="image.url" [alt]="image.alt" loading="lazy" />
+                  }
+                </dd>
+              }
+            </dl>
+          </article>
+        }
+      </div>
+    }
+  }
+}
