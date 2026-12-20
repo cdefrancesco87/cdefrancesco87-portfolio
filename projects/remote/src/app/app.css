@@ -5,7 +5,7 @@
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px 22px;
+  gap: 1.875rem 1.375rem;
 }
 
 .project-card {
@@ -17,16 +17,16 @@
 }
 
 .project-visual {
-  min-height: 230px;
+  min-height: 14.375rem;
   position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0.75rem;
 }
 
 .project-card-featured .project-visual {
-  min-height: 490px;
+  min-height: 30.625rem;
 }
 
 .visual-violet {
@@ -41,8 +41,8 @@
 
 .visual-index {
   position: absolute;
-  top: 16px;
-  left: 17px;
+  top: 1rem;
+  left: 1.0625rem;
   color: #24232888;
   font-size: 0.62rem;
   font-weight: 700;
@@ -51,32 +51,32 @@
 
 .browser-window {
   width: 76%;
-  min-height: 325px;
+  min-height: 20.3125rem;
   overflow: hidden;
-  border: 1px solid #ffffffaa;
-  border-radius: 8px;
+  border: 0.0625rem solid #ffffffaa;
+  border-radius: 0.5rem;
   background: #f8f6f1;
-  box-shadow: 0 24px 60px #322d451c;
+  box-shadow: 0 1.5rem 3.75rem #322d451c;
   transform: rotate(-3deg);
   transition: transform 240ms ease;
 }
 
 .project-card:hover .browser-window {
-  transform: rotate(0) translateY(-4px);
+  transform: rotate(0) translateY(-0.25rem);
 }
 
 .browser-bar {
-  height: 32px;
+  height: 2rem;
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding-inline: 11px;
-  border-bottom: 1px solid #e8e4de;
+  gap: 0.3125rem;
+  padding-inline: 0.6875rem;
+  border-bottom: 0.0625rem solid #e8e4de;
 }
 
 .browser-bar i {
-  width: 5px;
-  height: 5px;
+  width: 0.3125rem;
+  height: 0.3125rem;
   border-radius: 50%;
   background: #d7d2ca;
 }
@@ -88,12 +88,12 @@
 }
 
 .browser-content {
-  min-height: 290px;
+  min-height: 18.125rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 28px;
+  padding: 1.75rem;
   background: radial-gradient(ellipse at 100% 100%, #eddfbb 0, transparent 53%);
 }
 
@@ -104,7 +104,7 @@
 }
 
 .browser-content strong {
-  margin-top: 20px;
+  margin-top: 1.25rem;
   color: #34312c;
   font-family: Georgia, serif;
   font-size: clamp(2.2rem, 5vw, 3.65rem);
@@ -114,25 +114,25 @@
 }
 
 .mock-button {
-  margin-top: 24px;
-  border-radius: 99px;
-  padding: 9px 13px;
+  margin-top: 1.5rem;
+  border-radius: 6.1875rem;
+  padding: 0.5625rem 0.8125rem;
   color: #fff;
   background: #413c34;
   font-size: 0.54rem;
 }
 
 .mock-button b {
-  padding-left: 9px;
+  padding-left: 0.5625rem;
 }
 
 .dashboard {
   width: 78%;
-  padding: 19px;
-  border: 1px solid #ffffff;
-  border-radius: 9px;
+  padding: 1.1875rem;
+  border: 0.0625rem solid #ffffff;
+  border-radius: 0.5625rem;
   background: #f9faf7;
-  box-shadow: 0 16px 36px #354a3920;
+  box-shadow: 0 1rem 2.25rem #354a3920;
 }
 
 .dashboard-top,
@@ -153,7 +153,7 @@
 
 .dashboard-number {
   align-items: baseline;
-  margin-top: 25px;
+  margin-top: 1.5625rem;
   color: #28352c;
   font-size: 1.65rem;
   font-weight: 700;
@@ -167,18 +167,18 @@
 }
 
 .chart-bars {
-  height: 82px;
+  height: 5.125rem;
   display: flex;
   align-items: end;
-  gap: 6px;
-  margin-top: 12px;
-  border-bottom: 1px solid #e8ece8;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  border-bottom: 0.0625rem solid #e8ece8;
 }
 
 .chart-bars i {
   flex: 1;
   height: 35%;
-  border-radius: 3px 3px 0 0;
+  border-radius: 0.1875rem 0.1875rem 0 0;
   background: #a7c7af;
 }
 
@@ -199,48 +199,48 @@
 .chart-labels {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 0.5rem;
   color: #9ba69e;
   font-size: 0.36rem;
 }
 
 .phone {
-  width: 170px;
-  min-height: 205px;
+  width: 10.625rem;
+  min-height: 12.8125rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  border: 5px solid #403d39;
-  border-radius: 23px;
-  padding: 20px 14px 14px;
+  border: 0.3125rem solid #403d39;
+  border-radius: 1.4375rem;
+  padding: 1.25rem 0.875rem 0.875rem;
   background: #fcf8f1;
-  box-shadow: 0 18px 36px #624a3420;
+  box-shadow: 0 1.125rem 2.25rem #624a3420;
   transform: rotate(4deg);
   transition: transform 240ms ease;
 }
 
 .project-card:hover .phone {
-  transform: rotate(0) translateY(-4px);
+  transform: rotate(0) translateY(-0.25rem);
 }
 
 .phone-camera {
-  width: 35px;
-  height: 4px;
+  width: 2.1875rem;
+  height: 0.25rem;
   align-self: center;
-  margin-top: -13px;
-  border-radius: 8px;
+  margin-top: -0.8125rem;
+  border-radius: 0.5rem;
   background: #403d39;
 }
 
 .phone-greeting {
-  margin-top: 24px;
+  margin-top: 1.5rem;
   color: #a88969;
   font-size: 0.37rem;
   letter-spacing: 0.12em;
 }
 
 .phone strong {
-  margin-top: 13px;
+  margin-top: 0.8125rem;
   color: #413a32;
   font-family: Georgia, serif;
   font-size: 1rem;
@@ -250,9 +250,9 @@
 
 .phone-progress {
   width: 100%;
-  height: 5px;
-  margin-top: 18px;
-  border-radius: 8px;
+  height: 0.3125rem;
+  margin-top: 1.125rem;
+  border-radius: 0.5rem;
   background: #eee8df;
 }
 
@@ -265,7 +265,7 @@
 }
 
 .phone-caption {
-  margin-top: 7px;
+  margin-top: 0.4375rem;
   color: #9b938a;
   font-size: 0.36rem;
 }
@@ -274,12 +274,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 17px;
+  gap: 0.75rem;
+  padding-top: 1.0625rem;
 }
 
 .project-info h3 {
-  margin-bottom: 5px;
+  margin-bottom: 0.3125rem;
   color: #292a2c;
   font-size: 0.92rem;
   font-weight: 650;
@@ -303,28 +303,28 @@
 
 .project-card:hover .project-arrow {
   color: #7969cf;
-  transform: translate(2px, -2px);
+  transform: translate(0.125rem, -0.125rem);
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
 }
 
 .project-tags span {
-  border: 1px solid #e9e8e5;
-  border-radius: 99px;
-  padding: 5px 8px;
+  border: 0.0625rem solid #e9e8e5;
+  border-radius: 6.1875rem;
+  padding: 0.3125rem 0.5rem;
   color: #797a7d;
   font-size: 0.59rem;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 42.5rem) {
   .project-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 1.75rem;
   }
 
   .project-card-featured {
@@ -332,14 +332,14 @@
   }
 
   .project-card-featured .project-visual {
-    min-height: 340px;
+    min-height: 21.25rem;
   }
 
   .browser-window {
-    min-height: 250px;
+    min-height: 15.625rem;
   }
 
   .browser-content {
-    min-height: 218px;
+    min-height: 13.625rem;
   }
 }

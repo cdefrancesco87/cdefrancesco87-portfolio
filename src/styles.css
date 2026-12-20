@@ -25,12 +25,12 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 20rem;
   scroll-behavior: smooth;
 }
 
 body {
-  min-width: 320px;
+  min-width: 20rem;
   margin: 0;
   color: var(--ink);
 }
