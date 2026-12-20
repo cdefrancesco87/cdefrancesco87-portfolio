@@ -29,12 +29,12 @@ function createFetch() {
       return response([{ openToWork: true }]);
     }
     return response({
-      total: 1,
+      total: 2,
       items: [
         {
-          sys: { id: 'entry-1', contentType: { sys: { id: 'profile' } } },
+          sys: { id: 'entry-1', contentType: { sys: { id: 'pageBlogPost' } } },
           fields: {
-            title: { 'en-US': 'Portfolio profile' },
+            title: { 'en-US': 'Portfolio blog post' },
             tags: { 'en-US': ['Angular', 'TypeScript'] },
             related: {
               'en-US': { sys: { type: 'Link', linkType: 'Entry', id: 'entry-2' } },
@@ -54,6 +54,10 @@ function createFetch() {
               },
             },
           },
+        },
+        {
+          sys: { id: 'entry-ignored', contentType: { sys: { id: 'componentAuthor' } } },
+          fields: { name: { 'en-US': 'Author not published as a post' } },
         },
       ],
       includes: {
@@ -102,8 +106,11 @@ test('fetches status and Contentful data with bearer headers, then writes normal
     assert.equal(result.changed, true);
     assert.equal(saved.openToWork, true);
     assert.equal(saved.lastUpdated, '2026-01-02T03:04:05.000Z');
+    assert.equal(saved.contentful.total, 1);
+    assert.equal(saved.contentful.items.length, 1);
+    assert.equal(saved.contentful.items[0].contentTypeId, 'pageBlogPost');
     assert.deepEqual(saved.contentful.items[0].fields, {
-      title: 'Portfolio profile',
+      title: 'Portfolio blog post',
       tags: ['Angular', 'TypeScript'],
       related: { sys: { type: 'Link', linkType: 'Entry', id: 'entry-2' } },
       body: {
@@ -139,6 +146,7 @@ test('fetches status and Contentful data with bearer headers, then writes normal
     });
     assert.match(calls[1].url, /\/spaces\/test-space\/environments\/master\/entries\?/);
     assert.equal(new URL(calls[1].url).searchParams.get('include'), '10');
+    assert.equal(new URL(calls[1].url).searchParams.get('content_type'), 'pageBlogPost');
     assert.equal(calls[1].options.headers.Authorization, 'Bearer contentful-test-token');
     assert.doesNotMatch(calls[0].url, /apify-test-token|profileUrl/);
     assert.doesNotMatch(calls[1].url, /contentful-test-token/);

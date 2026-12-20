@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
+import { of } from 'rxjs';
 import { App, CAREER_START_YEAR, CONTACT_EMAIL, OWNER_NAME } from './app';
 import { SiteDataService } from './site-data/site-data.service';
 import { SiteDataState } from './site-data/site-data.types';
@@ -15,6 +16,14 @@ describe('App', () => {
           provide: SiteDataService,
           useValue: {
             state: signal<SiteDataState>({
+              status: 'loaded',
+              data: {
+                openToWork: true,
+                contentful: { total: 0, items: [], includes: { entries: [], assets: [] } },
+                lastUpdated: '2026-01-01T00:00:00.000Z',
+              },
+            }),
+            state$: of<SiteDataState>({
               status: 'loaded',
               data: {
                 openToWork: true,

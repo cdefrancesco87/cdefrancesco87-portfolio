@@ -290,15 +290,14 @@ h2 span {
 }
 
 .about {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3.125rem;
+  display: block;
   padding: 5.25rem 0;
   border-top: 0.0625rem solid var(--line);
 }
 
 .about-content {
-  max-width: 41.875rem;
+  width: 100%;
+  margin-top: 1.5rem;
 }
 
 h2 {
@@ -310,7 +309,7 @@ h2 {
 }
 
 .about-content p {
-  max-width: 36.875rem;
+  max-width: none;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -405,8 +404,6 @@ h2 {
   }
 
   .about {
-    grid-template-columns: 1fr;
-    gap: 1.375rem;
     padding: 3.75rem 0;
   }
 

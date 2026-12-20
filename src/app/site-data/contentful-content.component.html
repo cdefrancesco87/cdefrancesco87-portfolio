@@ -1,35 +1,48 @@
-@let siteDataState = state();
-@switch (siteDataState.status) {
-  @case ('loading') {
-    <p class="contentful-status" role="status">Caricamento contenuti…</p>
-  }
-  @case ('error') {
-    <p class="contentful-status" role="alert">Contenuti non disponibili al momento.</p>
-  }
-  @case ('loaded') {
-    @if (siteDataState.data.contentful.items.length > 0) {
-      @let entries = includedEntries();
-      @let assets = includedAssets();
-      <div class="contentful-content" aria-live="polite">
-        @for (entry of siteDataState.data.contentful.items; track entry.id) {
-          <article class="contentful-entry">
-            <h3>{{ heading(entry, entries, assets) }}</h3>
-            <dl>
+@let siteDataState = state$ | async;
+@if (siteDataState) {
+  @switch (siteDataState.status) {
+    @case ('loading') {
+      <p class="contentful-status" role="status">Caricamento contenuti…</p>
+    }
+    @case ('error') {
+      <p class="contentful-status" role="alert">Contenuti non disponibili al momento.</p>
+    }
+    @case ('loaded') {
+      @if (siteDataState.data.contentful.items.length > 0) {
+        @let entries = includedEntries();
+        @let assets = includedAssets();
+        <div class="contentful-content" aria-live="polite">
+          @for (entry of siteDataState.data.contentful.items; track entry.id) {
+            <article class="contentful-entry">
+              <header class="contentful-entry-header">
+                <p class="contentful-entry-type">
+                  {{ fieldLabel(entry.contentTypeId ?? 'Articolo') }}
+                </p>
+                @if (publishedDate(entry); as date) {
+                  <time [attr.datetime]="date">{{ formattedDate(date) }}</time>
+                }
+                <h3>{{ heading(entry, entries, assets) }}</h3>
+                @if (summary(entry); as description) {
+                  <p class="contentful-entry-summary">{{ description }}</p>
+                }
+              </header>
               @for (field of fields(entry, entries, assets); track field.name) {
-                <dt>{{ field.name }}</dt>
-                <dd>
+                <section class="contentful-field">
+                  <h4>{{ fieldLabel(field.name) }}</h4>
                   @if (field.value) {
-                    <span>{{ field.value }}</span>
+                    <p>{{ field.value }}</p>
                   }
                   @for (image of field.images; track image.url) {
                     <img [src]="image.url" [alt]="image.alt" loading="lazy" />
                   }
-                </dd>
+                </section>
               }
-            </dl>
-          </article>
-        }
-      </div>
+            </article>
+          }
+        </div>
+      }
     }
   }
+} @else {
+  <p class="contentful-status" role="status">Caricamento contenuti…</p>
 }

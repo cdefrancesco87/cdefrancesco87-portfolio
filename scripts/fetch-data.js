@@ -4,6 +4,7 @@ const path = require('node:path');
 const APIFY_ENDPOINT =
   'https://api.apify.com/v2/acts/bestscrapers~linkedin-open-to-work-status/run-sync-get-dataset-items';
 const CONTENTFUL_API_BASE = 'https://cdn.contentful.com';
+const CONTENTFUL_CONTENT_TYPE = 'pageBlogPost';
 const OUTPUT_PATH = path.resolve(__dirname, '../public/site-data.json');
 const CONTENTFUL_PAGE_SIZE = 1000;
 
@@ -107,6 +108,7 @@ async function fetchContentful(fetchImpl, spaceId, accessToken) {
     url.searchParams.set('limit', String(CONTENTFUL_PAGE_SIZE));
     url.searchParams.set('skip', String(skip));
     url.searchParams.set('include', '10');
+    url.searchParams.set('content_type', CONTENTFUL_CONTENT_TYPE);
 
     const page = await requestJson(
       fetchImpl,
@@ -128,7 +130,11 @@ async function fetchContentful(fetchImpl, spaceId, accessToken) {
       throw new Error('Contentful returned an empty page before all entries were fetched');
     }
 
-    items.push(...page.items.map(normalizeContentfulEntry));
+    items.push(
+      ...page.items
+        .map(normalizeContentfulEntry)
+        .filter((entry) => entry.contentTypeId === CONTENTFUL_CONTENT_TYPE),
+    );
     for (const entry of page.includes?.Entry ?? []) {
       const normalized = normalizeContentfulEntry(entry);
       includedEntries.set(normalized.id, normalized);
@@ -142,7 +148,7 @@ async function fetchContentful(fetchImpl, spaceId, accessToken) {
   }
 
   return {
-    total,
+    total: items.length,
     items,
     includes: {
       entries: [...includedEntries.values()],

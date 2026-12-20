@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { ContentfulAsset, ContentfulEntry } from './site-data.types';
 import { SiteDataService } from './site-data.service';
 
@@ -12,6 +13,15 @@ interface DisplayImage {
   url: string;
   alt: string;
 }
+
+const HIDDEN_FIELD_NAMES = new Set([
+  'internalName',
+  'slug',
+  'title',
+  'name',
+  'publishedDate',
+  'shortDescription',
+]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -113,12 +123,14 @@ function toDisplayField(
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AsyncPipe],
   selector: 'app-contentful-content',
   styleUrl: './contentful-content.component.css',
   templateUrl: './contentful-content.component.html',
 })
 export class ContentfulContent {
-  readonly state = inject(SiteDataService).state;
+  readonly state$ = inject(SiteDataService).state$;
+  private readonly state = inject(SiteDataService).state;
   readonly includedEntries = computed(() => {
     const state = this.state();
     return new Map(
@@ -154,7 +166,26 @@ export class ContentfulContent {
     assets: Map<string, ContentfulAsset>,
   ): DisplayField[] {
     return Object.entries(entry.fields)
+      .filter(([name]) => !HIDDEN_FIELD_NAMES.has(name))
       .map(([name, value]) => ({ ...toDisplayField(value, entries, assets), name }))
       .filter((field) => field.value.length > 0 || field.images.length > 0);
+  }
+
+  summary(entry: ContentfulEntry): string | null {
+    const value = entry.fields['shortDescription'];
+    return typeof value === 'string' && value.trim() ? value : null;
+  }
+
+  publishedDate(entry: ContentfulEntry): string | null {
+    const value = entry.fields['publishedDate'];
+    return typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null;
+  }
+
+  formattedDate(date: string): string {
+    return new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' }).format(new Date(date));
+  }
+
+  fieldLabel(name: string): string {
+    return name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (letter) => letter.toUpperCase());
   }
 }
