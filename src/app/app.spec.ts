@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { App } from './app';
+import { App, OWNER_NAME } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -20,6 +20,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Il tuo nome.');
+    expect(compiled.querySelector('h1')?.textContent).toContain(`${OWNER_NAME}.`);
+    expect(document.title).toBe(`Portfolio | ${OWNER_NAME}`);
   });
 });
