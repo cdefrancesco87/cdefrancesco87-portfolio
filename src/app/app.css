@@ -102,7 +102,7 @@ p {
   z-index: 1;
   max-width: 47.5rem;
   margin-bottom: 0;
-  font-size: clamp(3rem, 7vw, 5.85rem);
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
   font-weight: 650;
   letter-spacing: -0.075em;
   line-height: 1.04;
@@ -239,7 +239,7 @@ h2 span {
 
 .orbit-star {
   display: block;
-  transform: translateY(-0.10em);
+  transform: translateY(-0.1em);
 }
 
 .orbit-label {
@@ -448,7 +448,7 @@ h2 {
   }
 
   .hero h1 {
-    font-size: clamp(2.8rem, 13vw, 4rem);
+    font-size: clamp(2.25rem, 10vw, 3.25rem);
   }
 
   .work-heading {
