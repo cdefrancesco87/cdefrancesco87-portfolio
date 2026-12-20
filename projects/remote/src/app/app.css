@@ -29,9 +29,15 @@
   min-height: 490px;
 }
 
-.visual-violet { background: #e9e5f5; }
-.visual-green { background: #e4eee6; }
-.visual-orange { background: #f2e7dc; }
+.visual-violet {
+  background: #e9e5f5;
+}
+.visual-green {
+  background: #e4eee6;
+}
+.visual-orange {
+  background: #f2e7dc;
+}
 
 .visual-index {
   position: absolute;
@@ -176,10 +182,19 @@
   background: #a7c7af;
 }
 
-.chart-bars i:nth-child(2n) { height: 52%; }
-.chart-bars i:nth-child(3n) { height: 67%; }
-.chart-bars i:nth-child(5n) { height: 88%; background: #5c956a; }
-.chart-bars i:nth-child(7n) { height: 43%; }
+.chart-bars i:nth-child(2n) {
+  height: 52%;
+}
+.chart-bars i:nth-child(3n) {
+  height: 67%;
+}
+.chart-bars i:nth-child(5n) {
+  height: 88%;
+  background: #5c956a;
+}
+.chart-bars i:nth-child(7n) {
+  height: 43%;
+}
 
 .chart-labels {
   display: flex;
@@ -281,7 +296,9 @@
 .project-arrow {
   color: #858589;
   font-size: 1rem;
-  transition: color 160ms ease, transform 160ms ease;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .project-card:hover .project-arrow {

@@ -7,9 +7,7 @@ module.exports = withModuleFederationPlugin({
   remoteType: 'module',
 
   remotes: {
-    remote:
-      process.env.MF_REMOTE_URL ||
-      'http://localhost:4201/remoteEntry.js',
+    remote: process.env.MF_REMOTE_URL || 'http://localhost:4201/remoteEntry.js',
   },
 
   shared: {

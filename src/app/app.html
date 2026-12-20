@@ -3,23 +3,31 @@
   <nav aria-label="Navigazione principale">
     <a routerLink="/" fragment="about">Chi sono</a>
     <a routerLink="/projects">Progetti</a>
-    <a class="nav-contact" href="mailto:ciao@example.com">Contattami <span aria-hidden="true">↗</span></a>
+    <a class="nav-contact" href="mailto:ciao@example.com"
+      >Contattami <span aria-hidden="true">↗</span></a
+    >
   </nav>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <p class="eyebrow"><span class="status-dot"></span> DISPONIBILE PER NUOVE OPPORTUNITÀ</p>
-    <h1 id="hero-title">Ciao, sono <span>{{ ownerName }}.</span><br />Creo esperienze digitali.</h1>
+    <h1 id="hero-title">
+      Ciao, sono <span>{{ ownerName }}.</span><br />Creo esperienze digitali.
+    </h1>
     <p class="hero-copy">
-      Sono uno sviluppatore web appassionato di tecnologia e di prodotti semplici da usare.
-      Questo è il mio spazio per raccontare cosa so fare e cosa sto imparando.
+      Sono uno sviluppatore web appassionato di tecnologia e di prodotti semplici da usare. Questo è
+      il mio spazio per raccontare cosa so fare e cosa sto imparando.
     </p>
     <div class="hero-actions">
-      <a class="button button-primary" routerLink="/projects">Guarda i miei progetti <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" routerLink="/projects"
+        >Guarda i miei progetti <span aria-hidden="true">↗</span></a
+      >
       <a class="button button-secondary" href="mailto:ciao@example.com">Scrivimi</a>
     </div>
-    <div class="hero-note"><span class="note-line"></span> Basato in Italia · Disponibile da remoto</div>
+    <div class="hero-note">
+      <span class="note-line"></span> Basato in Italia · Disponibile da remoto
+    </div>
     <div class="hero-decoration" aria-hidden="true">
       <div class="orbit orbit-one"></div>
       <div class="orbit orbit-two"></div>
@@ -36,12 +44,12 @@
     <div class="about-content">
       <h2 id="about-title">Tecnologia, <span>con un tocco umano.</span></h2>
       <p>
-        Mi piace trasformare idee in prodotti web veloci, accessibili e curati.
-        Qui puoi raccontare il tuo percorso, le tecnologie che usi e il tipo di
-        problemi che ami risolvere.
+        Mi piace trasformare idee in prodotti web veloci, accessibili e curati. Qui puoi raccontare
+        il tuo percorso, le tecnologie che usi e il tipo di problemi che ami risolvere.
       </p>
       <div class="skills" aria-label="Tecnologie">
-        <span>Angular</span><span>TypeScript</span><span>HTML &amp; CSS</span><span>Module Federation</span>
+        <span>Angular</span><span>TypeScript</span><span>HTML &amp; CSS</span
+        ><span>Module Federation</span>
       </div>
     </div>
   </section>
@@ -52,10 +60,15 @@
         <div class="section-kicker">02 / LAVORI SCELTI</div>
         <h2 id="work-title">Progetti <span>selezionati.</span></h2>
       </div>
-      <a class="text-link" routerLink="/projects">Tutti i progetti <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/projects"
+        >Tutti i progetti <span aria-hidden="true">↗</span></a
+      >
     </div>
     <router-outlet />
-    <p class="federation-note"><span aria-hidden="true">✳</span> Questa sezione viene caricata come micro frontend indipendente.</p>
+    <p class="federation-note">
+      <span aria-hidden="true">✳</span> Questa sezione viene caricata come micro frontend
+      indipendente.
+    </p>
   </section>
 </main>
 
