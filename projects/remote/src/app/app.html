@@ -1,71 +1,173 @@
-<div class="project-grid">
-  <article class="project-card project-card-featured">
-    <div class="project-visual visual-violet" aria-hidden="true">
-      <div class="browser-window">
-        <div class="browser-bar"><i></i><i></i><i></i><span>studio.example</span></div>
-        <div class="browser-content">
-          <span class="mock-label">IL TUO PROSSIMO SPAZIO</span>
-          <strong>Un'idea,<br />resa reale.</strong>
-          <span class="mock-button">Scopri di più <b>↗</b></span>
+<div class="grid grid-cols-2 gap-x-5.5 gap-y-7.5 below-sm:grid-cols-1 below-sm:gap-7">
+  <article class="group row-span-2 min-w-0 below-sm:row-auto">
+    <div
+      class="relative grid place-items-center overflow-hidden rounded-media min-h-122.5 bg-visual-violet below-sm:min-h-85"
+      aria-hidden="true"
+    >
+      <div
+        class="min-h-81.25 w-19/25 -rotate-3 overflow-hidden rounded-mock border border-browser-border bg-browser-bg shadow-browser transition-transform duration-240 ease-standard group-hover:-translate-y-1 group-hover:rotate-0 below-sm:min-h-62.5"
+      >
+        <div class="flex h-8 items-center gap-1.25 border-b border-browser-divider px-2.75">
+          <i class="size-1.25 rounded-full bg-browser-dot"></i
+          ><i class="size-1.25 rounded-full bg-browser-dot"></i
+          ><i class="size-1.25 rounded-full bg-browser-dot"></i
+          ><span class="ml-auto text-url text-url-fg">studio.example</span>
+        </div>
+        <div
+          class="flex min-h-72.5 flex-col items-start justify-center bg-browser-glow p-7 below-sm:min-h-54.5"
+        >
+          <span class="text-eyebrow tracking-eyebrow text-eyebrow-fg">IL TUO PROSSIMO SPAZIO</span>
+          <strong
+            class="mt-5 font-serif text-display leading-display font-normal tracking-display text-display-fg"
+            >Un'idea,<br />resa reale.</strong
+          >
+          <span
+            class="mt-6 rounded-full bg-mock-button-bg px-3.25 py-2.25 text-mock-button text-mock-button-fg"
+            >Scopri di più <b class="pl-2.25">↗</b></span
+          >
         </div>
       </div>
-      <span class="visual-index">01</span>
+      <span class="absolute top-4 left-4.25 text-index font-bold tracking-index text-index-fg"
+        >01</span
+      >
     </div>
-    <div class="project-info">
+    <div class="flex items-start justify-between gap-3 pt-4.25">
       <div>
-        <h3>Landing page creativa</h3>
-        <p>Un sito moderno per presentare un prodotto o un'attività.</p>
+        <h3 class="mt-em mb-1.25 text-title font-title tracking-title text-text">
+          Landing page creativa
+        </h3>
+        <p class="mt-em mb-0 text-description leading-description text-description-fg">
+          Un sito moderno per presentare un prodotto o un'attività.
+        </p>
       </div>
-      <span class="project-arrow" aria-hidden="true">↗</span>
+      <span
+        class="text-arrow text-arrow-fg transition duration-160 ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-arrow-hover"
+        aria-hidden="true"
+        >↗</span
+      >
     </div>
-    <div class="project-tags">
-      <span>Angular</span><span>Responsive</span><span>UI design</span>
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      <span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >Angular</span
+      ><span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >Responsive</span
+      ><span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >UI design</span
+      >
     </div>
   </article>
 
-  <article class="project-card">
-    <div class="project-visual visual-green" aria-hidden="true">
-      <div class="dashboard">
-        <div class="dashboard-top"><span>OVERVIEW</span><b>•••</b></div>
-        <div class="dashboard-number">€ 2.840 <small>↗ 12,8%</small></div>
-        <div class="chart-bars">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <article class="group min-w-0">
+    <div
+      class="relative grid place-items-center overflow-hidden rounded-media min-h-57.5 bg-visual-green"
+      aria-hidden="true"
+    >
+      <div
+        class="w-39/50 rounded-dashboard border border-dashboard-border bg-dashboard-bg p-4.75 shadow-dashboard"
+      >
+        <div class="flex justify-between text-meta tracking-caps text-meta-fg">
+          <span>OVERVIEW</span><b class="tracking-none">•••</b>
         </div>
-        <div class="chart-labels">
+        <div
+          class="mt-6.25 flex items-baseline justify-between text-metric font-bold tracking-metric text-metric-fg"
+        >
+          € 2.840 <small class="text-trend tracking-none text-trend-fg">↗ 12,8%</small>
+        </div>
+        <div class="mt-3 flex h-20.5 items-end gap-1.5 border-b border-axis-line">
+          <i class="h-7/20 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-13/25 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-67/100 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-13/25 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-22/25 flex-1 rounded-t-bar bg-bar-peak"></i
+          ><i class="h-67/100 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-43/100 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-13/25 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-67/100 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-22/25 flex-1 rounded-t-bar bg-bar-peak"></i
+          ><i class="h-7/20 flex-1 rounded-t-bar bg-bar"></i
+          ><i class="h-67/100 flex-1 rounded-t-bar bg-bar"></i>
+        </div>
+        <div class="mt-2 flex justify-between text-axis text-axis-fg">
           <span>LUN</span><span>MAR</span><span>MER</span><span>GIO</span><span>VEN</span
           ><span>SAB</span>
         </div>
       </div>
-      <span class="visual-index">02</span>
+      <span class="absolute top-4 left-4.25 text-index font-bold tracking-index text-index-fg"
+        >02</span
+      >
     </div>
-    <div class="project-info">
+    <div class="flex items-start justify-between gap-3 pt-4.25">
       <div>
-        <h3>Dashboard personale</h3>
-        <p>Un'interfaccia chiara per tenere tutto sotto controllo.</p>
+        <h3 class="mt-em mb-1.25 text-title font-title tracking-title text-text">
+          Dashboard personale
+        </h3>
+        <p class="mt-em mb-0 text-description leading-description text-description-fg">
+          Un'interfaccia chiara per tenere tutto sotto controllo.
+        </p>
       </div>
-      <span class="project-arrow" aria-hidden="true">↗</span>
+      <span
+        class="text-arrow text-arrow-fg transition duration-160 ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-arrow-hover"
+        aria-hidden="true"
+        >↗</span
+      >
     </div>
-    <div class="project-tags"><span>TypeScript</span><span>Charts</span></div>
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      <span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >TypeScript</span
+      ><span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >Charts</span
+      >
+    </div>
   </article>
 
-  <article class="project-card">
-    <div class="project-visual visual-orange" aria-hidden="true">
-      <div class="phone">
-        <div class="phone-camera"></div>
-        <span class="phone-greeting">BUONGIORNO ☀</span>
-        <strong>Un piccolo passo<br />ogni giorno.</strong>
-        <div class="phone-progress"><span></span></div>
-        <span class="phone-caption">La tua settimana · 4 di 7 giorni</span>
+  <article class="group min-w-0">
+    <div
+      class="relative grid place-items-center overflow-hidden rounded-media min-h-57.5 bg-visual-orange"
+      aria-hidden="true"
+    >
+      <div
+        class="flex min-h-51.25 w-42.5 rotate-4 flex-col items-start rounded-phone border-5 border-phone-frame bg-phone-bg px-3.5 pt-5 pb-3.5 shadow-phone transition-transform duration-240 ease-standard group-hover:-translate-y-1 group-hover:rotate-0"
+      >
+        <div class="-mt-3.25 h-1 w-8.75 self-center rounded-mock bg-phone-frame"></div>
+        <span class="mt-6 text-greeting tracking-caps text-greeting-fg">BUONGIORNO ☀</span>
+        <strong
+          class="mt-3.25 font-serif text-headline leading-headline font-normal text-headline-fg"
+          >Un piccolo passo<br />ogni giorno.</strong
+        >
+        <div class="mt-4.5 h-1.25 w-full rounded-mock bg-progress-track">
+          <span class="block h-full w-29/50 rounded-mock bg-progress-fill"></span>
+        </div>
+        <span class="mt-1.75 text-phone-caption text-phone-caption-fg"
+          >La tua settimana · 4 di 7 giorni</span
+        >
       </div>
-      <span class="visual-index">03</span>
+      <span class="absolute top-4 left-4.25 text-index font-bold tracking-index text-index-fg"
+        >03</span
+      >
     </div>
-    <div class="project-info">
+    <div class="flex items-start justify-between gap-3 pt-4.25">
       <div>
-        <h3>App per le abitudini</h3>
-        <p>Un piccolo strumento per dare spazio alle buone abitudini.</p>
+        <h3 class="mt-em mb-1.25 text-title font-title tracking-title text-text">
+          App per le abitudini
+        </h3>
+        <p class="mt-em mb-0 text-description leading-description text-description-fg">
+          Un piccolo strumento per dare spazio alle buone abitudini.
+        </p>
       </div>
-      <span class="project-arrow" aria-hidden="true">↗</span>
+      <span
+        class="text-arrow text-arrow-fg transition duration-160 ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-arrow-hover"
+        aria-hidden="true"
+        >↗</span
+      >
     </div>
-    <div class="project-tags"><span>Angular</span><span>UX</span><span>Mobile first</span></div>
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      <span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >Angular</span
+      ><span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >UX</span
+      ><span class="rounded-full border border-tag-border px-2 py-1.25 text-tag text-tag-fg"
+        >Mobile first</span
+      >
+    </div>
   </article>
 </div>

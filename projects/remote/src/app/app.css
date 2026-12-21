@@ -1,345 +1,111 @@
+/*
+ * The remote generates its own utilities here, in its exposed component's stylesheet. Angular's
+ * emulated encapsulation scopes them to this component, so they never leak into the host, and
+ * they are present when the host loads the remote through Module Federation (the remote's
+ * global styles.css is not loaded then).
+ *
+ * Shared tokens are referenced, not emitted: embedded, the remote reads the host's token values;
+ * standalone, styles.css emits them.
+ *
+ * Do not use bracketed arbitrary values (`text-[0.5rem]`) in remote templates: Angular's
+ * emulated encapsulation corrupts selectors containing escaped brackets, and the rule silently
+ * stops matching. Add a named local token below instead; `npm run lint` checks for this.
+ */
+@reference '../../../../theme/tokens.css';
+@import 'tailwindcss/utilities.css' layer(utilities) source('./');
+
+/*
+ * Remote-local tokens for the project cards and their illustrations. `inline` compiles the
+ * values into the utilities: they are private to the remote, not part of the shared contract.
+ * Values that nearly match a shared token keep their exact current value until a reviewed
+ * visual change unifies them.
+ */
+@theme inline {
+  --spacing-em: 1em;
+
+  --color-visual-violet: #e9e5f5;
+  --color-visual-green: #e4eee6;
+  --color-visual-orange: #f2e7dc;
+  --color-index-fg: #24232888;
+  --color-description-fg: #7d7e81;
+  --color-arrow-fg: #858589;
+  --color-arrow-hover: #7969cf;
+  --color-tag-border: #e9e8e5;
+  --color-tag-fg: #797a7d;
+
+  --color-browser-border: #ffffffaa;
+  --color-browser-bg: #f8f6f1;
+  --color-browser-divider: #e8e4de;
+  --color-browser-dot: #d7d2ca;
+  --color-url-fg: #97928a;
+  --color-eyebrow-fg: #7d7567;
+  --color-display-fg: #34312c;
+  --color-mock-button-bg: #413c34;
+  --color-mock-button-fg: #fff;
+
+  --color-dashboard-border: #ffffff;
+  --color-dashboard-bg: #f9faf7;
+  --color-meta-fg: #86928a;
+  --color-metric-fg: #28352c;
+  --color-trend-fg: #54946a;
+  --color-axis-line: #e8ece8;
+  --color-axis-fg: #9ba69e;
+  --color-bar: #a7c7af;
+  --color-bar-peak: #5c956a;
+
+  --color-phone-frame: #403d39;
+  --color-phone-bg: #fcf8f1;
+  --color-greeting-fg: #a88969;
+  --color-headline-fg: #413a32;
+  --color-progress-track: #eee8df;
+  --color-progress-fill: #c99f75;
+  --color-phone-caption-fg: #9b938a;
+
+  --text-title: 0.92rem;
+  --text-description: 0.74rem;
+  --text-tag: 0.59rem;
+  --text-index: 0.62rem;
+  --text-arrow: 1rem;
+  --text-url: 0.46rem;
+  --text-eyebrow: 0.43rem;
+  --text-display: clamp(2.2rem, 5vw, 3.65rem);
+  --text-mock-button: 0.54rem;
+  --text-meta: 0.47rem;
+  --text-metric: 1.65rem;
+  --text-trend: 0.52rem;
+  --text-axis: 0.36rem;
+  --text-greeting: 0.37rem;
+  --text-headline: 1rem;
+  --text-phone-caption: 0.36rem;
+
+  --font-weight-title: 650;
+
+  --tracking-none: 0;
+  --tracking-title: -0.03em;
+  --tracking-index: 0.1em;
+  --tracking-caps: 0.12em;
+  --tracking-eyebrow: 0.16em;
+  --tracking-display: -0.07em;
+  --tracking-metric: -0.06em;
+
+  --leading-description: 1.6;
+  --leading-display: 0.98;
+  --leading-headline: 1.1;
+
+  --radius-bar: 0.1875rem;
+  --radius-mock: 0.5rem;
+  --radius-dashboard: 0.5625rem;
+  --radius-phone: 1.4375rem;
+
+  --shadow-browser: 0 1.5rem 3.75rem #322d451c;
+  --shadow-dashboard: 0 1rem 2.25rem #354a3920;
+  --shadow-phone: 0 1.125rem 2.25rem #624a3420;
+}
+
+@utility bg-browser-glow {
+  background-image: radial-gradient(ellipse at 100% 100%, #eddfbb 0, transparent 53%);
+}
+
 :host {
   display: block;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.875rem 1.375rem;
-}
-
-.project-card {
-  min-width: 0;
-}
-
-.project-card-featured {
-  grid-row: span 2;
-}
-
-.project-visual {
-  min-height: 14.375rem;
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 0.75rem;
-}
-
-.project-card-featured .project-visual {
-  min-height: 30.625rem;
-}
-
-.visual-violet {
-  background: #e9e5f5;
-}
-.visual-green {
-  background: #e4eee6;
-}
-.visual-orange {
-  background: #f2e7dc;
-}
-
-.visual-index {
-  position: absolute;
-  top: 1rem;
-  left: 1.0625rem;
-  color: #24232888;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.browser-window {
-  width: 76%;
-  min-height: 20.3125rem;
-  overflow: hidden;
-  border: 0.0625rem solid #ffffffaa;
-  border-radius: 0.5rem;
-  background: #f8f6f1;
-  box-shadow: 0 1.5rem 3.75rem #322d451c;
-  transform: rotate(-3deg);
-  transition: transform 240ms ease;
-}
-
-.project-card:hover .browser-window {
-  transform: rotate(0) translateY(-0.25rem);
-}
-
-.browser-bar {
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.3125rem;
-  padding-inline: 0.6875rem;
-  border-bottom: 0.0625rem solid #e8e4de;
-}
-
-.browser-bar i {
-  width: 0.3125rem;
-  height: 0.3125rem;
-  border-radius: 50%;
-  background: #d7d2ca;
-}
-
-.browser-bar span {
-  margin-left: auto;
-  color: #97928a;
-  font-size: 0.46rem;
-}
-
-.browser-content {
-  min-height: 18.125rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 1.75rem;
-  background: radial-gradient(ellipse at 100% 100%, #eddfbb 0, transparent 53%);
-}
-
-.mock-label {
-  color: #7d7567;
-  font-size: 0.43rem;
-  letter-spacing: 0.16em;
-}
-
-.browser-content strong {
-  margin-top: 1.25rem;
-  color: #34312c;
-  font-family: Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.65rem);
-  font-weight: 400;
-  letter-spacing: -0.07em;
-  line-height: 0.98;
-}
-
-.mock-button {
-  margin-top: 1.5rem;
-  border-radius: 6.1875rem;
-  padding: 0.5625rem 0.8125rem;
-  color: #fff;
-  background: #413c34;
-  font-size: 0.54rem;
-}
-
-.mock-button b {
-  padding-left: 0.5625rem;
-}
-
-.dashboard {
-  width: 78%;
-  padding: 1.1875rem;
-  border: 0.0625rem solid #ffffff;
-  border-radius: 0.5625rem;
-  background: #f9faf7;
-  box-shadow: 0 1rem 2.25rem #354a3920;
-}
-
-.dashboard-top,
-.dashboard-number {
-  display: flex;
-  justify-content: space-between;
-}
-
-.dashboard-top {
-  color: #86928a;
-  font-size: 0.47rem;
-  letter-spacing: 0.12em;
-}
-
-.dashboard-top b {
-  letter-spacing: 0;
-}
-
-.dashboard-number {
-  align-items: baseline;
-  margin-top: 1.5625rem;
-  color: #28352c;
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.06em;
-}
-
-.dashboard-number small {
-  color: #54946a;
-  font-size: 0.52rem;
-  letter-spacing: 0;
-}
-
-.chart-bars {
-  height: 5.125rem;
-  display: flex;
-  align-items: end;
-  gap: 0.375rem;
-  margin-top: 0.75rem;
-  border-bottom: 0.0625rem solid #e8ece8;
-}
-
-.chart-bars i {
-  flex: 1;
-  height: 35%;
-  border-radius: 0.1875rem 0.1875rem 0 0;
-  background: #a7c7af;
-}
-
-.chart-bars i:nth-child(2n) {
-  height: 52%;
-}
-.chart-bars i:nth-child(3n) {
-  height: 67%;
-}
-.chart-bars i:nth-child(5n) {
-  height: 88%;
-  background: #5c956a;
-}
-.chart-bars i:nth-child(7n) {
-  height: 43%;
-}
-
-.chart-labels {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.5rem;
-  color: #9ba69e;
-  font-size: 0.36rem;
-}
-
-.phone {
-  width: 10.625rem;
-  min-height: 12.8125rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  border: 0.3125rem solid #403d39;
-  border-radius: 1.4375rem;
-  padding: 1.25rem 0.875rem 0.875rem;
-  background: #fcf8f1;
-  box-shadow: 0 1.125rem 2.25rem #624a3420;
-  transform: rotate(4deg);
-  transition: transform 240ms ease;
-}
-
-.project-card:hover .phone {
-  transform: rotate(0) translateY(-0.25rem);
-}
-
-.phone-camera {
-  width: 2.1875rem;
-  height: 0.25rem;
-  align-self: center;
-  margin-top: -0.8125rem;
-  border-radius: 0.5rem;
-  background: #403d39;
-}
-
-.phone-greeting {
-  margin-top: 1.5rem;
-  color: #a88969;
-  font-size: 0.37rem;
-  letter-spacing: 0.12em;
-}
-
-.phone strong {
-  margin-top: 0.8125rem;
-  color: #413a32;
-  font-family: Georgia, serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.phone-progress {
-  width: 100%;
-  height: 0.3125rem;
-  margin-top: 1.125rem;
-  border-radius: 0.5rem;
-  background: #eee8df;
-}
-
-.phone-progress span {
-  width: 58%;
-  height: 100%;
-  display: block;
-  border-radius: inherit;
-  background: #c99f75;
-}
-
-.phone-caption {
-  margin-top: 0.4375rem;
-  color: #9b938a;
-  font-size: 0.36rem;
-}
-
-.project-info {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 1.0625rem;
-}
-
-.project-info h3 {
-  margin-bottom: 0.3125rem;
-  color: #292a2c;
-  font-size: 0.92rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-}
-
-.project-info p {
-  margin-bottom: 0;
-  color: #7d7e81;
-  font-size: 0.74rem;
-  line-height: 1.6;
-}
-
-.project-arrow {
-  color: #858589;
-  font-size: 1rem;
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.project-card:hover .project-arrow {
-  color: #7969cf;
-  transform: translate(0.125rem, -0.125rem);
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-top: 0.75rem;
-}
-
-.project-tags span {
-  border: 0.0625rem solid #e9e8e5;
-  border-radius: 6.1875rem;
-  padding: 0.3125rem 0.5rem;
-  color: #797a7d;
-  font-size: 0.59rem;
-}
-
-@media (max-width: 42.5rem) {
-  .project-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .project-card-featured {
-    grid-row: auto;
-  }
-
-  .project-card-featured .project-visual {
-    min-height: 21.25rem;
-  }
-
-  .browser-window {
-    min-height: 15.625rem;
-  }
-
-  .browser-content {
-    min-height: 13.625rem;
-  }
 }

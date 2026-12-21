@@ -1,25 +1,5 @@
-:host {
-  display: contents;
-}
-
-.open-to-work-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  /* border: 0.0625rem solid #79b89a;
-  border-radius: 999rem; */
-  padding: 0.25rem 0.5rem;
-  color: #397454;
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-}
-
+/* The pulse is a keyframed box-shadow; layout and colour come from utilities. */
 .status-dot {
-  flex: 0 0 auto;
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: #79b89a;
   animation: status-dot-pulse 1.8s ease-in-out infinite;
 }
 

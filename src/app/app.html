@@ -1,23 +1,49 @@
-<header class="site-header">
-  <a class="wordmark" routerLink="/" aria-label="Torna all'inizio"
-    >Portfolio di Claudio De Francesco<span>.</span></a
+<header
+  class="container-page flex h-22 items-center justify-between border-b border-border below-xs:h-18"
+>
+  <a
+    class="text-[1.25rem] font-extrabold tracking-[-0.07em] text-text"
+    routerLink="/"
+    aria-label="Torna all'inizio"
+    >Portfolio di Claudio De Francesco<span class="text-accent">.</span></a
   >
-  <nav aria-label="Navigazione principale">
-    <a routerLink="/" fragment="about">Chi sono</a>
-    <a routerLink="/projects">Progetti</a>
-    <a class="nav-contact" [href]="contactHref">Contattami <span aria-hidden="true">↗</span></a>
+  <nav class="flex items-center gap-8.5 below-xs:gap-3.5" aria-label="Navigazione principale">
+    <a
+      class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent text-text-muted below-xs:text-caption"
+      routerLink="/"
+      fragment="about"
+      >Chi sono</a
+    >
+    <a
+      class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent text-text-muted below-xs:text-caption"
+      routerLink="/projects"
+      >Progetti</a
+    >
+    <a
+      class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent rounded-full border border-border px-4 py-2.75 text-text below-xs:px-2.75 below-xs:py-2.25 below-xs:text-caption"
+      [href]="contactHref"
+      >Contattami <span aria-hidden="true">↗</span></a
+    >
   </nav>
 </header>
 
-<main>
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow">
+<main class="container-page">
+  <section
+    class="relative flex min-h-155 flex-col justify-center pt-16 pb-22 below-md:min-h-150 below-md:py-18"
+    aria-labelledby="hero-title"
+  >
+    <p
+      class="mb-7 flex items-center gap-2.5 text-kicker font-bold tracking-[0.13em] text-text-muted"
+    >
       <app-open-to-work-badge />
     </p>
-    <div class="hero-title-row">
-      <h1 id="hero-title">
-        <span>{{ ownerName }}</span>, sviluppatore web che trasforma idee in prodotti che
-        funzionano.
+    <div class="relative">
+      <h1
+        id="hero-title"
+        class="relative z-1 max-w-190 text-[clamp(2.75rem,5.5vw,4.5rem)] font-[650] leading-[1.04] tracking-[-0.075em] below-lg:max-w-128 below-xs:text-[clamp(2.25rem,10vw,3.25rem)]"
+      >
+        <span class="text-accent">{{ ownerName }}</span>, sviluppatore web che trasforma idee in
+        prodotti che funzionano.
       </h1>
       <div class="hero-decoration">
         <div class="orbit orbit-one"></div>
@@ -68,62 +94,112 @@
         </div>
       </div>
     </div>
-    <p class="hero-copy">
+    <p class="relative z-1 mt-6 mb-4 max-w-127.5 text-[1rem] leading-[1.8] text-text-muted">
       Sviluppo interfacce web veloci, accessibili e curate con Angular e TypeScript. Lavoro bene in
       team, imparo in fretta e porto i progetti dal design al rilascio. Qui trovi cosa ho costruito
       e come lavoro.
     </p>
-    <div class="hero-actions">
-      <a class="button button-primary" routerLink="/projects"
+    <div class="relative z-1 mt-4 flex flex-wrap gap-3">
+      <a
+        class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-control font-[650] transition-[translate,background] duration-160 ease-standard hover:-translate-y-0.5 bg-text text-text-inverse hover:bg-accent"
+        routerLink="/projects"
         >Vedi i miei progetti <span aria-hidden="true">↗</span></a
       >
-      <a class="button button-secondary" [href]="contactHref">Parliamone</a>
+      <a
+        class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-control font-[650] transition-[translate,background] duration-160 ease-standard hover:-translate-y-0.5 border border-border text-text"
+        [href]="contactHref"
+        >Parliamone</a
+      >
     </div>
-    <div class="hero-note">
-      <span class="note-line"></span>Pisa, Italia · Full remote o ibrido · Disponibile anche per
-      relocation
+    <div
+      class="relative z-1 mt-15.5 flex items-center gap-2.5 text-[0.75rem] text-text-muted below-md:mt-11.5"
+    >
+      <span class="h-px w-6 bg-accent"></span>Pisa, Italia · Full remote o ibrido · Disponibile
+      anche per relocation
     </div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-title">
-    <div class="section-kicker">01 / CHI SONO</div>
-    <div class="about-content">
-      <h2 id="about-title">Codice solido, <span>comunicazione chiara.</span></h2>
-      <p>
+  <section
+    class="border-t border-border py-21 below-md:py-15"
+    id="about"
+    aria-labelledby="about-title"
+  >
+    <div class="text-kicker font-bold tracking-[0.13em] text-text-muted">01 / CHI SONO</div>
+    <div class="mt-6 w-full">
+      <h2
+        id="about-title"
+        class="mb-4.5 text-[clamp(2rem,4vw,3.2rem)] font-[620] leading-[1.1] tracking-[-0.065em]"
+      >
+        Codice solido, <span class="text-accent">comunicazione chiara.</span>
+      </h2>
+      <p class="mb-4 leading-[1.8] text-text-muted">
         Sono uno sviluppatore frontend e project manager con {{ experienceYears }} anni di
         esperienza nel campo informatico. Porto le idee dal design al rilascio con interfacce
         veloci, accessibili e curate, e lavoro volentieri a stretto contatto con designer, product e
         backend. Mi piace risolvere problemi complessi con soluzioni scalabili nel tempo e semplici
         da manutenere.
       </p>
-      <div class="skills" aria-label="Competenze tecniche">
-        <span>Angular</span><span>TypeScript</span><span>HTML &amp; CSS</span
-        ><span>Module Federation</span>
+      <div class="mt-6 flex flex-wrap gap-2" aria-label="Competenze tecniche">
+        <span
+          class="rounded-full border border-border px-3 py-2 text-[0.7rem] font-semibold text-text-muted"
+          >Angular</span
+        ><span
+          class="rounded-full border border-border px-3 py-2 text-[0.7rem] font-semibold text-text-muted"
+          >TypeScript</span
+        ><span
+          class="rounded-full border border-border px-3 py-2 text-[0.7rem] font-semibold text-text-muted"
+          >HTML &amp; CSS</span
+        ><span
+          class="rounded-full border border-border px-3 py-2 text-[0.7rem] font-semibold text-text-muted"
+          >Module Federation</span
+        >
       </div>
       <app-contentful-content />
     </div>
   </section>
 
-  <section class="work" aria-labelledby="work-title">
-    <div class="work-heading">
+  <section
+    class="border-t border-border pt-19.5 pb-22.5 below-md:py-15"
+    aria-labelledby="work-title"
+  >
+    <div class="mb-8.5 flex items-end justify-between gap-6 below-xs:flex-col below-xs:items-start">
       <div>
-        <div class="section-kicker">02 / PROGETTI</div>
-        <h2 id="work-title">Progetti <span>selezionati.</span></h2>
+        <div class="text-kicker font-bold tracking-[0.13em] text-text-muted">02 / PROGETTI</div>
+        <h2
+          id="work-title"
+          class="mt-3.5 text-[clamp(2rem,4vw,3.2rem)] font-[620] leading-[1.1] tracking-[-0.065em]"
+        >
+          Progetti <span class="text-accent">selezionati.</span>
+        </h2>
       </div>
-      <a class="text-link" routerLink="/projects"
+      <a
+        class="mb-1.75 text-[0.8rem] font-[650] text-text transition-[color] duration-160 ease-standard hover:text-accent"
+        routerLink="/projects"
         >Tutti i progetti <span aria-hidden="true">↗</span></a
       >
     </div>
     <router-outlet />
-    <p class="federation-note">
-      <span aria-hidden="true">✳</span> Questa sezione è un micro frontend indipendente, caricato a
-      runtime con Module Federation.
+    <p class="mt-6.5 text-caption text-text-muted">
+      <span class="mr-1.25 text-accent" aria-hidden="true">✳</span> Questa sezione è un micro
+      frontend indipendente, caricato a runtime con Module Federation.
     </p>
   </section>
 </main>
 
-<footer class="site-footer">
-  <a class="wordmark" routerLink="/">portfolio<span>.</span></a>
-  <span>Progettato e sviluppato da {{ ownerName }}.</span>
-  <a [href]="contactHref">Parliamone <span aria-hidden="true">↗</span></a>
+<footer
+  class="container-page flex min-h-23 items-center justify-between gap-5 border-t border-border below-md:flex-wrap below-md:py-5"
+>
+  <a
+    class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent tracking-[-0.07em] text-text-muted"
+    routerLink="/"
+    >portfolio<span class="text-accent">.</span></a
+  >
+  <span class="text-caption text-text-muted below-xs:order-1 below-xs:basis-full"
+    >Progettato e sviluppato da {{ ownerName }}.</span
+  >
+  <a
+    class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent text-text-muted"
+    [href]="contactHref"
+    >Parliamone <span aria-hidden="true">↗</span></a
+  >
 </footer>

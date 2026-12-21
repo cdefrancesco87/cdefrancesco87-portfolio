@@ -125,7 +125,6 @@ function toDisplayField(
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AsyncPipe],
   selector: 'app-contentful-content',
-  styleUrl: './contentful-content.component.css',
   templateUrl: './contentful-content.component.html',
 })
 export class ContentfulContent {

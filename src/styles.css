@@ -1,45 +1,24 @@
-:root {
-  color-scheme: light;
-  --paper: #fbfaf7;
-  --ink: #292a2c;
-  --muted: #77787a;
-  --line: #e8e6e1;
-  --accent: #7769c8;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: var(--paper);
+@layer theme, base, components, utilities;
+
+@import '../theme/tokens.css';
+@import '../theme/base.css';
+@import 'tailwindcss/utilities.css' layer(utilities) source('./');
+
+/* Centred page column shared by the header, main content and footer. */
+@utility container-page {
+  width: min(70rem, calc(100% - 4rem));
+  margin-inline: auto;
+
+  @media (max-width: 48.75rem) {
+    width: min(100% - 2.5rem, 37.5rem);
+  }
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  min-width: 20rem;
-  scroll-behavior: smooth;
-}
-
-body {
-  min-width: 20rem;
-  margin: 0;
-  color: var(--ink);
-}
-
-::selection {
-  color: #fff;
-  background: var(--accent);
-}
-
+/*
+ * Orbit hover-card states. They stay as plain CSS: they depend on :has() across the orbit
+ * markup and on the orbit's custom-property geometry. Phase 4 moves them into the orbit
+ * component.
+ */
 .hero-decoration:is(:hover, :focus-within) .orbiting-label,
 .hero-decoration:is(:hover, :focus-within) .orbit-label,
 .hero-decoration:is(:hover, :focus-within) .orbit-card {
@@ -79,8 +58,8 @@ body {
   padding: 1.1rem 1.25rem;
   border: 0.0625rem solid #7769c866;
   border-radius: 1rem;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--color-text);
+  background: var(--color-surface);
   box-shadow: 0 1rem 2.5rem #292a2c26;
   text-align: left;
   opacity: 0;
@@ -97,8 +76,8 @@ body {
 
 .hero-decoration .orbit-label:hover,
 .hero-decoration .orbit-label:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
   box-shadow: 0 0 1rem #7769c866;
   outline: none;
 }
@@ -110,14 +89,14 @@ body {
 }
 
 .orbit-card-title {
-  color: var(--accent);
+  color: var(--color-accent);
   font-size: 0.95rem;
   font-weight: 750;
   letter-spacing: 0.1em;
 }
 
 .orbit-card-description {
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: normal;
