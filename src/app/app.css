@@ -234,8 +234,33 @@ h2 span {
   transform: translateY(-0.1em);
 }
 
+.orbiting-label {
+  --r: var(--inner-orbit-radius);
+  --duration: 8s;
+  --phase: 0s;
+  position: absolute;
+  inset: 50%;
+  width: 0;
+  height: 0;
+  animation: orbit-rotation var(--duration) linear infinite var(--phase);
+}
+
+.label-orbit-two {
+  --r: var(--middle-orbit-radius);
+  --duration: 12.2105s;
+  --phase: -6.10525s;
+}
+
+.label-orbit-three {
+  --r: var(--outer-orbit-radius);
+  --duration: 16.4211s;
+  --phase: -4.105275s;
+}
+
 .orbit-label {
   position: absolute;
+  top: calc(-1 * var(--r));
+  left: 0;
   padding: 0.4375rem 0.625rem;
   border: 0.0625rem solid var(--line);
   border-radius: 6.1875rem;
@@ -244,22 +269,28 @@ h2 span {
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.12em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(0turn);
+  animation: orbit-counter-rotation var(--duration) linear infinite var(--phase);
 }
 
-.label-one {
-  top: calc(50.5% - var(--inner-orbit-radius));
-  left: 50%;
-  transform: translate(-50%, -50%);
+@keyframes orbit-counter-rotation {
+  to {
+    transform: translate(-50%, -50%) rotate(-1turn);
+  }
 }
-.label-two {
-  top: calc(49.5% + var(--middle-orbit-radius));
-  left: 50%;
-  transform: translate(-50%, -50%);
+
+@keyframes orbit-rotation {
+  to {
+    transform: rotate(1turn);
+  }
 }
-.label-three {
-  top: 50%;
-  left: calc(50% + var(--outer-orbit-radius));
-  transform: translate(-50%, -50%);
+
+@media (prefers-reduced-motion: reduce) {
+  .orbiting-label,
+  .orbit-label {
+    animation-play-state: paused;
+  }
 }
 
 @media (max-width: 70rem) {
