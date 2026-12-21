@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { existsSync } from 'node:fs';
 
 const siteDataFixture = {
   openToWork: true,
@@ -78,14 +77,6 @@ test('captures deterministic desktop and mobile visual baselines @visual', async
   page,
 }, testInfo) => {
   const generateBaselines = process.env.GENERATE_VISUAL_BASELINES === '1';
-  const snapshotsExist = visualBaselines.every(({ name }) =>
-    existsSync(testInfo.snapshotPath(name)),
-  );
-
-  test.skip(
-    !generateBaselines && !snapshotsExist,
-    'No committed visual baselines yet; generate them with the manual visual-baselines workflow.',
-  );
 
   await page.goto('/#/projects');
   await expect(page.getByRole('heading', { name: /Progetti selezionati/ })).toBeVisible();
