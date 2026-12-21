@@ -116,6 +116,8 @@ On a scheduled or manual run, the workflow:
 
 Configure these values as repository or environment secrets in GitHub; do not define them in tracked files. The standard Pages workflow also deploys on pushes to `main` or `master`.
 
+Pull requests targeting `main` or `master` run formatting checks, Angular tests, data-fetcher tests (using mocked HTTP responses), production builds for both applications, and checks that the Pages artifact contains the host and remote entry points. These pull-request checks do not call Apify or Contentful.
+
 ## How Module Federation works here
 
 1. `projects/remote/webpack.config.js` exposes the `App` component as `./Component`.

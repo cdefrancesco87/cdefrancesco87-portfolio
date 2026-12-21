@@ -35,6 +35,9 @@ jobs:
       - name: Run tests
         run: npm test -- --watch=false
 
+      - name: Run data fetcher tests
+        run: node --test scripts/fetch-data.test.js
+
       - name: Determine Pages paths
         id: pages
         shell: bash
