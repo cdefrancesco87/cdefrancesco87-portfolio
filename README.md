@@ -43,6 +43,20 @@ Open <http://localhost:4200>. The host runs on port `4200`; the remote runs on p
 
 Use the **Projects** link to see the remote section. The route uses the URL fragment (`/#/projects`), so it also works on static hosting such as GitHub Pages without rewrite rules.
 
+## End-to-end and visual tests
+
+Run the host and remote together through Playwright:
+
+```bash
+npm run test:e2e
+```
+
+Playwright starts both development servers, uses deterministic site-data fixture content, and checks current routing, the remote gallery, About anchor navigation, the existing orbit labels, and mobile overflow. Visual comparisons use the committed desktop and mobile screenshots.
+
+Generate or update screenshot candidates only through the manual **Generate visual baselines** GitHub Actions workflow. The manual workflow and regular PR e2e job use the same pinned Playwright container (`mcr.microsoft.com/playwright:v1.66.1-noble`), browser version, viewport sizes, fixture data, and reduced-motion setting. Download the `visual-baseline-candidates-*` artifact, review both images, and copy accepted files into `e2e/portfolio.spec.ts-snapshots/` using Playwright's expected snapshot names (`portfolio-desktop-chromium-linux.png` and `portfolio-mobile-chromium-linux.png`). Commit accepted baselines with the related change; never update committed baselines automatically from a workflow or developer workstation.
+
+The PR e2e job compares screenshots against committed baselines and fails on unexpected differences. On failure it uploads Playwright's actual, expected, and diff images together with the HTML report as `playwright-failure-artifacts-*`.
+
 ## Architecture and data flow
 
 The site has three runtime/build pieces:
