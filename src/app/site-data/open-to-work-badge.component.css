@@ -6,8 +6,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  border: 0.0625rem solid #79b89a;
-  border-radius: 999rem;
+  /* border: 0.0625rem solid #79b89a;
+  border-radius: 999rem; */
   padding: 0.25rem 0.5rem;
   color: #397454;
   font-size: 0.65rem;
@@ -20,5 +20,23 @@
   height: 0.4375rem;
   border-radius: 50%;
   background: #79b89a;
-  box-shadow: 0 0 0 0.25rem #79b89a22;
+  animation: status-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes status-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0.125rem #79b89a33;
+  }
+
+  50% {
+    box-shadow: 0 0 0 0.35rem #79b89a66;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+    box-shadow: 0 0 0 0.25rem #79b89a33;
+  }
 }
