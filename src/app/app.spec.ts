@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { of } from 'rxjs';
-import { App, CAREER_START_YEAR, CONTACT_EMAIL, OWNER_NAME } from './app';
+import { App } from './app';
+import { CAREER_START_YEAR, CONTACT_EMAIL, OWNER_NAME } from './core/config/portfolio-profile';
 import { SiteDataService } from './site-data/site-data.service';
 import { SiteDataState } from './site-data/site-data.types';
 

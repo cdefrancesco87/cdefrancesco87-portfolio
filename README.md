@@ -43,6 +43,16 @@ Open <http://localhost:4200>. The host runs on port `4200`; the remote runs on p
 
 Use the **Projects** link to see the remote section. The route uses the URL fragment (`/#/projects`), so it also works on static hosting such as GitHub Pages without rewrite rules.
 
+## Linting
+
+Run the repository lint checks with:
+
+```bash
+npm run lint
+```
+
+This runs Prettier formatting checks followed by ESLint. ESLint enforces Angular rules and application-layer dependency boundaries; the same command runs in the pull-request checks workflow.
+
 ## End-to-end and visual tests
 
 Run the host and remote together through Playwright:

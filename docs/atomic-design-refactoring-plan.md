@@ -34,7 +34,7 @@ The repository currently has an Angular host and an Angular remote application, 
 - Both apps have component styles. The remote also has a standalone `index.html` and bootstrap path; its `src/styles.css` is currently only a placeholder. It is intended to run independently as well as being loaded into the host.
 - Angular's default emulated style encapsulation applies unless a component opts out. Global host CSS can still affect remote markup and must be checked in both runtime contexts.
 - No `innerHTML` or `bypassSecurityTrustHtml` usage was found in the repository. Contentful output is currently rendered through Angular templates.
-- Unit tests exist for the host and site-data components/service. There is no Playwright dependency, Playwright config, or end-to-end test suite at present. The current lint script runs Prettier; there is no ESLint configuration.
+- Unit tests exist for the host and site-data components/service. Playwright end-to-end tests and visual baselines are configured. Prettier and ESLint enforce formatting and dependency boundaries.
 - Some components already use `ChangeDetectionStrategy.OnPush`; it is not consistently declared on all components.
 
 ## Architecture Principles
@@ -115,7 +115,7 @@ Adopt and enforce these rules:
 - `pages/**` may compose layout-independent shared UI and feature UI. Feature services should be accessed by feature components/facades, not by generic atoms or molecules.
 - `features/**` must not import from `pages/**`, `layout/**`, or another feature. Feature-to-feature imports are prohibited; if behavior must be shared, place it in an appropriate lower-level layer or establish a concrete shared abstraction without introducing a feature dependency.
 
-The repository currently has Prettier but no ESLint setup. Add ESLint with `@angular-eslint` and an import-boundary rule such as `eslint-plugin-boundaries` (or an equivalent maintained rule) to enforce folder-level dependency directions, including the `core/**` restrictions and the prohibition on imports between features. Add an ESLint restriction for Angular DI APIs in atom/molecule paths, covering both `inject()` and constructor injection. Keep the rules narrow and test the configuration against representative allowed and forbidden imports; do not rely on naming conventions alone.
+ESLint with `angular-eslint` and `eslint-plugin-boundaries` enforces folder-level dependency directions, including the `core/**` restrictions and the prohibition on imports between features. ESLint also rejects Angular `inject()` calls and constructor injection in atom/molecule paths. Keep the rules narrow and test the configuration against representative allowed and forbidden imports; do not rely on naming conventions alone.
 
 **Exit criteria:** lint rejects shared-to-core/feature/page/layout dependencies, core-to-shared/feature/page/layout dependencies, feature-to-feature dependencies, and service injection in an atom or molecule, while valid feature and layout compositions pass.
 
