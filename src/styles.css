@@ -39,3 +39,102 @@ body {
   color: #fff;
   background: var(--accent);
 }
+
+.hero-decoration:is(:hover, :focus-within) .orbiting-label,
+.hero-decoration:is(:hover, :focus-within) .orbit-label,
+.hero-decoration:is(:hover, :focus-within) .orbit-card {
+  animation-play-state: paused;
+}
+
+.hero-decoration {
+  z-index: 10;
+}
+
+.hero-decoration .orbiting-label {
+  z-index: 1;
+}
+
+.hero-decoration
+  .orbiting-label:has(.orbit-label:hover, .orbit-label:focus-visible, .orbit-card:hover) {
+  z-index: 10;
+}
+
+.hero-decoration .orbit-label {
+  font-family: inherit;
+  cursor: help;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.orbit-card {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: min(15rem, 70vw);
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.1rem 1.25rem;
+  border: 0.0625rem solid #7769c866;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1rem 2.5rem #292a2c26;
+  text-align: left;
+  opacity: 0;
+  pointer-events: auto;
+  visibility: hidden;
+  scale: 0.94;
+  transform: translate(-50%, -50%) rotate(0turn);
+  animation: orbit-card-counter-rotation var(--duration) linear infinite var(--phase);
+  transition:
+    opacity 180ms ease,
+    scale 180ms ease,
+    visibility 180ms ease;
+}
+
+.hero-decoration .orbit-label:hover,
+.hero-decoration .orbit-label:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 1rem #7769c866;
+  outline: none;
+}
+
+.orbiting-label:has(.orbit-label:hover, .orbit-label:focus-visible, .orbit-card:hover) .orbit-card {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+}
+
+.orbit-card-title {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.orbit-card-description {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@keyframes orbit-card-counter-rotation {
+  to {
+    transform: translate(-50%, -50%) rotate(-1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbiting-label,
+  .orbit-label,
+  .orbit-card {
+    animation-play-state: paused;
+  }
+}

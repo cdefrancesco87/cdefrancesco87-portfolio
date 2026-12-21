@@ -61,4 +61,14 @@ describe('App', () => {
       ),
     ).toEqual(Array(3).fill(`mailto:${CONTACT_EMAIL}?subject=Opportunit%C3%A0%20di%20lavoro`));
   });
+
+  it('should keep orbit labels keyboard-focusable', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('.orbit-label[tabindex="0"]')).toHaveLength(3);
+    expect(compiled.querySelector('.orbit-card-description')?.textContent).toContain(
+      'Esperienze digitali chiare',
+    );
+  });
 });
