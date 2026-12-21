@@ -11,14 +11,14 @@ This personal portfolio is built from two Angular applications:
 
 - A responsive portfolio with an introduction, skills, contact details, and projects.
 - Separate Angular host and remote applications, with lazy loading through Webpack Module Federation.
-- Static sample content that can be edited in the Angular templates.
+- Static portfolio data generated from Contentful and LinkedIn status data.
 - Hash-based navigation that works on GitHub Pages without server-side rewrite rules.
 
 ### BE — out of scope
 
-This project does not include APIs, a database, authentication, server-side processing, or a backend service. Content is bundled into the frontend, and the contact action is an email link.
+The deployed site does not include an application backend, database, authentication, or runtime API calls. Dynamic source data is fetched by a GitHub Actions workflow and published as a static JSON file alongside the frontend. The contact action is an email link.
 
-GitHub Pages serves static files and cannot run backend code. If APIs or dynamic data are needed later, the backend must be hosted separately and its API contract added to the frontend.
+GitHub Pages serves static files and cannot run backend code. The browser reads the generated JSON; it never receives the Contentful or Apify credentials.
 
 ### OPS — in scope
 
@@ -26,7 +26,7 @@ GitHub Pages serves static files and cannot run backend code. If APIs or dynamic
 - The host and remote are published to one static site: the host at the root and the remote under `/remote/`.
 - The remote URL is configured using the repository owner and name.
 
-Cloud provisioning, backend infrastructure, application secrets, logging, and server-side monitoring are not included. The host and remote are separate at runtime, but this starter releases them together through one workflow; they do not have independent deployments yet.
+Cloud provisioning, backend infrastructure, logging, and server-side monitoring are not included. The host and remote are separate at runtime, but this project releases them together through one workflow; they do not have independent deployments.
 
 ## Language and localization
 
@@ -43,6 +43,79 @@ Open <http://localhost:4200>. The host runs on port `4200`; the remote runs on p
 
 Use the **Projects** link to see the remote section. The route uses the URL fragment (`/#/projects`), so it also works on static hosting such as GitHub Pages without rewrite rules.
 
+## Architecture and data flow
+
+The site has three runtime/build pieces:
+
+1. **Angular host** (`mf-first-project`) owns the portfolio shell, navigation, About section, and the `SiteDataService`.
+2. **Angular remote** (`remote`) exposes the projects gallery through Webpack Module Federation. The host loads it lazily on the `/projects` route.
+3. **Generated site data** (`public/site-data.json`) contains the LinkedIn availability flag and normalized Contentful blog posts. Angular copies this file to the host's public root during the build.
+
+Data is fetched and published before the static site deployment:
+
+```text
+Apify ───────────────┐
+                     ├─> scripts/fetch-data.js ─> public/site-data.json
+Contentful Delivery ─┘                                  │
+                                                        ├─> Angular host
+                                                        └─> GitHub Pages
+```
+
+In the browser, `SiteDataService` requests `./site-data.json`, validates its shape, and exposes loading, loaded, and error states. The Contentful component renders the blog posts and resolves linked entries/assets from the JSON `includes` collections. The open-to-work badge reads its boolean from the same service. No Contentful or Apify request is made by the deployed browser application.
+
+The reusable GitHub Pages workflow builds the remote and host into one Pages artifact. The host is published at the site root and the remote under `/remote/`; the build derives the base path and remote URL from the repository name.
+
+## Fetching and updating data
+
+[`scripts/fetch-data.js`](./scripts/fetch-data.js) fetches source data and writes the generated JSON:
+
+- **Contentful:** makes authenticated `GET` requests to the Content Delivery API (`cdn.contentful.com`) using `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN`. The entries request sets `content_type=pageBlogPost`, `include=10`, and `limit=1000`; `skip` pagination is used if more than one page is needed. The API filter limits primary results to the `pageBlogPost` content type. The script applies the same content-type check as a safeguard. Linked entries and assets in the API response's `includes` are normalized and retained so the frontend can resolve references.
+- **Locale and asset normalization:** Contentful locale maps are reduced to `en-US` when available, otherwise the first available locale is used. Entries are stored with their ID, content type ID, and normalized fields. Assets include their ID, title, description, URL, and MIME type.
+- **LinkedIn availability:** calls the Apify actor endpoint with `APIFY_TOKEN` and `LINKEDIN_PROFILE_URL`, then reads its boolean `openToWork` result. If the Apify request fails, credentials are missing, or the result is invalid, the script logs a warning and uses `true` as the fallback; Contentful fetching continues.
+- **Output:** writes `openToWork`, the filtered Contentful items and included references, and `lastUpdated` to `public/site-data.json`. It compares the meaningful data with the existing file and avoids rewriting it when unchanged. Changed files are written atomically.
+
+### Run the fetcher locally
+
+Node.js 22 or later is required. The fetcher does not load `.env` files itself; provide the variables in the process environment. For example, keep credentials in a local ignored file such as `.env.local` and source it in the shell:
+
+```bash
+set -a
+. ./.env.local
+set +a
+node scripts/fetch-data.js
+```
+
+The local environment needs:
+
+| Variable                  | Required for            | Notes                                                               |
+| ------------------------- | ----------------------- | ------------------------------------------------------------------- |
+| `CONTENTFUL_SPACE_ID`     | Contentful fetch        | Contentful space ID                                                 |
+| `CONTENTFUL_ACCESS_TOKEN` | Contentful fetch        | Content Delivery API access token                                   |
+| `APIFY_TOKEN`             | Apify fetch             | Not needed when using the local override                            |
+| `LINKEDIN_PROFILE_URL`    | Apify fetch             | LinkedIn profile URL passed to the Apify actor                      |
+| `OPEN_TO_WORK_OVERRIDE`   | Optional local override | Set to `true` or `false` to skip Apify; Contentful is still fetched |
+
+The `.env` and `.env.*` patterns are ignored by Git (except `.env.example`). Never commit credentials or put them in the generated public JSON. The generated `public/site-data.json` is public site data, not a secrets file.
+
+Run the fetcher tests without contacting either external service:
+
+```bash
+node --test scripts/fetch-data.test.js
+```
+
+### Automated schedule and deployment
+
+The [`update-and-deploy.yml`](./.github/workflows/update-and-deploy.yml) workflow runs on a weekly schedule and can also be started manually from the GitHub Actions tab. GitHub Actions cron is UTC-based, so the workflow has two Sunday UTC triggers and checks `Europe/Rome` before proceeding; only the run corresponding to Monday at 00:xx local time continues. The intended run time is Monday at 00:01 in Italy, including daylight-saving changes.
+
+On a scheduled or manual run, the workflow:
+
+1. Runs the fetcher tests.
+2. Runs the data fetcher with credentials supplied from GitHub Actions secrets (`APIFY_TOKEN`, `LINKEDIN_PROFILE_URL`, `CONTENTFUL_SPACE_ID`, and `CONTENTFUL_ACCESS_TOKEN`).
+3. Commits and pushes only `public/site-data.json` when it changed.
+4. Calls the Pages deployment workflow with the resulting commit. If the data is unchanged, it deploys the current checked-out commit.
+
+Configure these values as repository or environment secrets in GitHub; do not define them in tracked files. The standard Pages workflow also deploys on pushes to `main` or `master`.
+
 ## How Module Federation works here
 
 1. `projects/remote/webpack.config.js` exposes the `App` component as `./Component`.
@@ -57,8 +130,8 @@ Change a project card in `projects/remote/src/app/app.html`: that content comes 
 - Edit the introduction, skills, and contact details in `src/app/app.html`.
 - Edit layout and styling in `src/app/app.css` and `src/styles.css`.
 - Replace the three sample projects in `projects/remote/src/app/app.html`.
+- Update the owner name, contact email, and career start year in `src/app/app.ts`.
 - Update the title and SEO description in `src/index.html`.
-- Replace `ciao@example.com` with your email address.
 
 ## Build locally
 
@@ -73,7 +146,9 @@ The `.github/workflows/deploy-pages.yml` workflow builds both applications and p
 
 1. Create a GitHub repository and push this project to the `main` or `master` branch.
 2. In GitHub, open **Settings → Pages** and choose **GitHub Actions** as the publishing source.
-3. Each push to either branch deploys the site. You can also start the workflow from the **Actions** tab.
+3. Each push to either branch deploys the current site data and applications. The reusable `deploy-pages.yml` workflow is called by other workflows and is not manually dispatched on its own.
+
+To fetch fresh Contentful and LinkedIn data and then deploy it, run `Update data and deploy Pages` from the **Actions** tab. This manual run invokes the fetcher and can call Apify (unless the local-only override is used, which is not set by the workflow); it is not a deploy-only action.
 
 For a repository named `repository-name`, the site URL will be `https://<owner>.github.io/repository-name/`. The remote entry will be served from `https://<owner>.github.io/repository-name/remote/remoteEntry.js`.
 
