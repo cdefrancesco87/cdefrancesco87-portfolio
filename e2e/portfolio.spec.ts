@@ -43,10 +43,24 @@ test('records the current About anchor URL', async ({ page }) => {
   await expect(page.locator('#about')).toBeVisible();
 });
 
-test('renders the current orbit labels', async ({ page }) => {
+test('shows and pauses the orbit card on pointer hover and keyboard focus', async ({ page }) => {
   await page.goto('/');
+  const designLabel = page.getByLabel('Design: esperienze digitali chiare, accessibili e curate.');
+  const designCard = page.locator('.orbit-card').first();
 
-  await expect(page.locator('.orbit-label')).toHaveText(['CODING', 'DESIGN', 'PROBLEM SOLVING']);
+  await designLabel.hover({ force: true });
+  await expect(designCard).toBeVisible();
+  await expect
+    .poll(() =>
+      designLabel.evaluate(
+        (element) => getComputedStyle(element.closest('.orbiting-label')!).animationPlayState,
+      ),
+    )
+    .toBe('paused');
+
+  await page.mouse.move(0, 0);
+  await designLabel.focus();
+  await expect(designCard).toBeVisible();
 });
 
 test('keeps the host layout within a mobile viewport', async ({ page }) => {
