@@ -1,0 +1,73 @@
+{
+  "openToWork": true,
+  "contentful": {
+    "total": 1,
+    "items": [
+      {
+        "id": "50xLQ7zZYFlKT3HgwRk9Zg",
+        "contentTypeId": "pageBlogPost",
+        "fields": {
+          "internalName": "portfolio",
+          "slug": "portfolio",
+          "author": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "2Ta5L9UExjhqTEuGlxZUqw"
+            }
+          },
+          "publishedDate": "2026-12-19",
+          "title": "First test content",
+          "shortDescription": "A simple test content",
+          "featuredImage": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "iesDwdILzVwGvGpGbbI2b"
+            }
+          },
+          "content": {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "This is a simple test content; this text has no value at all.",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "paragraph"
+              }
+            ],
+            "nodeType": "document"
+          }
+        }
+      }
+    ],
+    "includes": {
+      "entries": [
+        {
+          "id": "2Ta5L9UExjhqTEuGlxZUqw",
+          "contentTypeId": "componentAuthor",
+          "fields": {
+            "internalName": "cdefrancesco",
+            "name": "Claudio De Francesco"
+          }
+        }
+      ],
+      "assets": [
+        {
+          "id": "iesDwdILzVwGvGpGbbI2b",
+          "title": "Code",
+          "description": "",
+          "url": "//images.ctfassets.net/o1ycmka85fpi/iesDwdILzVwGvGpGbbI2b/2db70cc4b765f995c18ade066f4b87ac/markus-spiske-cvBBO4PzWPg-unsplash.jpg",
+          "contentType": "image/jpeg"
+        }
+      ]
+    }
+  },
+  "lastUpdated": "2026-12-21T09:30:18.090Z"
+}
