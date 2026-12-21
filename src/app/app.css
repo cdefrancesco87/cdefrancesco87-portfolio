@@ -82,14 +82,6 @@ nav .nav-contact {
   margin: 0 0 1.75rem;
 }
 
-.status-dot {
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: #79b89a;
-  box-shadow: 0 0 0 0.25rem #79b89a22;
-}
-
 h1,
 h2,
 h3,
@@ -298,15 +290,14 @@ h2 span {
 }
 
 .about {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3.125rem;
+  display: block;
   padding: 5.25rem 0;
   border-top: 0.0625rem solid var(--line);
 }
 
 .about-content {
-  max-width: 41.875rem;
+  width: 100%;
+  margin-top: 1.5rem;
 }
 
 h2 {
@@ -318,13 +309,12 @@ h2 {
 }
 
 .about-content p {
-  max-width: 36.875rem;
+  max-width: none;
   color: var(--muted);
   line-height: 1.8;
 }
 
-.skills,
-.project-tags {
+.skills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -334,8 +324,7 @@ h2 {
   margin-top: 1.5rem;
 }
 
-.skills span,
-.project-tags span {
+.skills span {
   border: 0.0625rem solid var(--line);
   border-radius: 6.1875rem;
   padding: 0.5rem 0.75rem;
@@ -415,8 +404,6 @@ h2 {
   }
 
   .about {
-    grid-template-columns: 1fr;
-    gap: 1.375rem;
     padding: 3.75rem 0;
   }
 
