@@ -286,13 +286,6 @@ h2 span {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .orbiting-label,
-  .orbit-label {
-    animation-play-state: paused;
-  }
-}
-
 @media (max-width: 70rem) {
   .hero h1 {
     max-width: 32rem;
