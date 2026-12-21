@@ -23,6 +23,10 @@ const boundarySettings = {
     { type: 'layout', pattern: 'src/app/layout' },
     { type: 'page', pattern: 'src/app/pages/*' },
   ],
+  'boundaries/files': [
+    { pattern: 'src/app/app.ts', category: 'host-composition-root' },
+    { pattern: 'src/app/app.routes.ts', category: 'host-composition-root' },
+  ],
 };
 
 const dependencyRules = {
@@ -32,6 +36,16 @@ const dependencyRules = {
       default: 'disallow',
       checkUnknownLocals: true,
       policies: [
+        {
+          from: { file: { categories: 'host-composition-root' } },
+          allow: [
+            { to: { element: { types: ['core', 'shared', 'feature', 'legacy-feature'] } } },
+            { to: { element: { types: ['layout', 'page'] } } },
+            { to: { file: { categories: 'host-composition-root' } } },
+          ],
+          message:
+            'The host composition root may depend on application layers; lower-level boundary policies still apply in reverse.',
+        },
         {
           from: { element: { type: 'core' } },
           allow: { to: { element: { type: 'core' } } },
@@ -116,6 +130,13 @@ export default tseslint.config(
     rules: {
       ...dependencyRules,
       '@angular-eslint/prefer-inject': 'off',
+    },
+  },
+  {
+    files: ['projects/remote/**/*.ts'],
+    rules: {
+      // The remote is a separate application and is intentionally outside host layer boundaries.
+      'boundaries/dependencies': 'off',
     },
   },
   {
