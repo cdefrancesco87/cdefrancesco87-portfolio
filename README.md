@@ -71,7 +71,7 @@ The PR e2e job compares screenshots against committed baselines and fails on une
 
 The site has three runtime/build pieces:
 
-1. **Angular host** (`mf-first-project`) owns the portfolio shell, navigation, About section, and the `SiteDataService`.
+1. **Angular host** (`mf-first-project`) owns the layout (header and footer), the Home and Projects pages, and the site-data feature. See [Host structure and routes](#host-structure-and-routes).
 2. **Angular remote** (`remote`) exposes the projects gallery through Webpack Module Federation. The host loads it lazily on the `/projects` route.
 3. **Generated site data** (`public/site-data.json`) contains the LinkedIn availability flag and normalized Contentful blog posts. Angular copies this file to the host's public root during the build.
 
@@ -88,6 +88,32 @@ Contentful Delivery ─┘                                  │
 In the browser, `SiteDataService` requests `./site-data.json`, validates its shape, and exposes loading, loaded, and error states. The Contentful component renders the blog posts and resolves linked entries/assets from the JSON `includes` collections. The open-to-work badge reads its boolean from the same service. No Contentful or Apify request is made by the deployed browser application.
 
 The reusable GitHub Pages workflow builds the remote and host into one Pages artifact. The host is published at the site root and the remote under `/remote/`; the build derives the base path and remote URL from the repository name.
+
+## Host structure and routes
+
+```text
+src/app/
+  app.ts, app.html     root component: sets the document title and renders the shell
+  app.routes.ts        route table
+  app.config.ts        router (hash location, anchor scrolling), HTTP, zoneless change detection
+  core/config/         owner name, contact email and career start year
+  layout/              app-shell (header, route outlet, footer), site-header, site-footer
+  shared/ui/atoms/     button, section-kicker
+  features/site-data/  data-access (service, types, validation) and its UI
+                       (contentful-content, open-to-work-badge)
+  pages/home/          Home and its sections: hero, orbit-illustration, about, projects-link
+  pages/projects/      the Projects page and its remote-unavailable error state
+```
+
+`app.ts` and `app.routes.ts` are the only files that compose these layers. ESLint (`eslint.config.mjs`) enforces the dependency directions: `core` and `shared` import only from themselves, features import only `core`, `shared` and their own folder, `layout` imports `core`, `shared` and `layout`, and pages import `core`, `shared` and features. The remote under `projects/remote/` is a separate application outside these rules.
+
+| URL             | Renders                                                                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/#/`           | Home: hero, orbit illustration, About (`id="about"`) and a projects section with a link to `/projects`. It never loads the remote gallery.                                                        |
+| `/#/projects`   | The Projects page: a host `Progetti` heading and federation note, with the remote gallery lazily loaded between them. If the remote fails to load, an error message with **Riprova** replaces it. |
+| any other route | Redirects to Home.                                                                                                                                                                                |
+
+The header and footer come from `layout/app-shell/` and appear on every route. The header's **Chi sono** link is a route link to `/` with the `about` fragment (`/#/#about`). Anchor scrolling is enabled, so the link works from `/projects` (it opens Home, then scrolls to About) and scrolls back to About when clicked again on `/#/#about`. Scroll position restoration is also enabled, so Back and Forward return to the previous route and scroll position.
 
 ## Fetching and updating data
 

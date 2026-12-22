@@ -18,7 +18,7 @@ The work must be incremental: every phase leaves both applications compiling, an
 | 4. Layout and home-page sections           | Done (PR #18)      |
 | 5. Intentional routing change              | Done (PR #19)      |
 | 6. Module Federation boundaries            | Done (PR #20)      |
-| 7. Document and close out                  | Not started        |
+| 7. Document and close out                  | Done (PR #21)      |
 
 Update this table in the pull request that completes each phase.
 
@@ -103,6 +103,9 @@ src/app/
         orbit-illustration/
         about/
         projects-link/
+    projects/
+      projects.ts
+      remote-unavailable/
   app.routes.ts
 ```
 
@@ -280,6 +283,8 @@ Change the host route model after component extraction. This is an intentional u
 - Update the README with the implemented host structure, route behavior, anchor behavior, remote contract, and local/production remote URL configuration.
 - Remove transitional composition and unused files only after reference and dependency checks.
 - Review the complete diff for unrelated changes.
+
+- Outcome: the README documents the host structure, routes and anchor behaviour; Phase 6 documented the remote contract and remote URL configuration. A reference check found no unused host files and no references to removed paths. The root `App` stays as a thin component that sets the document title and renders `layout/app-shell/`, which owns the only router outlet. The remote's empty route table (`projects/remote/src/app/app.routes.ts`) is part of the remote's standalone bootstrap, outside this host refactor, and is left as is.
 
 **Exit criteria:** README matches the code; no transitional outlet or duplicate page composition remains; lint, unit tests, Playwright, host build, remote build, and visual checks pass.
 
