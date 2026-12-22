@@ -1,18 +1,19 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { signal } from '@angular/core';
 import { of } from 'rxjs';
 import { App } from './app';
 import { CAREER_START_YEAR, CONTACT_EMAIL, OWNER_NAME } from './core/config/portfolio-profile';
 import { SiteDataService } from './features/site-data/data-access/site-data.service';
 import { SiteDataState } from './features/site-data/data-access/site-data.types';
+import { Home } from './pages/home/home';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
-        provideRouter([]),
+        provideRouter([{ path: '', component: Home }]),
         {
           provide: SiteDataService,
           useValue: {
@@ -46,6 +47,7 @@ describe('App', () => {
 
   it('should render the portfolio introduction', async () => {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(`${OWNER_NAME},`);
@@ -65,6 +67,7 @@ describe('App', () => {
 
   it('should keep orbit labels keyboard-focusable', async () => {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.orbit-label[tabindex="0"]')).toHaveLength(3);

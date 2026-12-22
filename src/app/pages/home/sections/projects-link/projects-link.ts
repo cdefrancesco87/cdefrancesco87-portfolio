@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { SectionKicker } from '../../../../shared/ui/atoms/section-kicker/section-kicker';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
-  imports: [RouterLink, RouterOutlet, SectionKicker],
+  imports: [RouterLink, SectionKicker],
   selector: 'app-projects-link',
   templateUrl: './projects-link.html',
 })

@@ -16,7 +16,8 @@ The work must be incremental: every phase leaves both applications compiling, an
 | 2. Shared UI atoms                         | Done (PR #16)      |
 | 3. Site-data feature                       | Done (PR #17)      |
 | 4. Layout and home-page sections           | Done (PR #18)      |
-| 5–7                                        | Not started        |
+| 5. Intentional routing change              | Done (PR #19)      |
+| 6–7                                        | Not started        |
 
 Update this table in the pull request that completes each phase.
 
