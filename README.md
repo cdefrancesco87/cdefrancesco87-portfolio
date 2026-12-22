@@ -61,9 +61,9 @@ Run the host and remote together through Playwright:
 npm run test:e2e
 ```
 
-Playwright starts both development servers, uses deterministic site-data fixture content, and checks the Home and `/projects` routes, the unknown-route redirect, About anchor navigation from both routes, direct hash URLs, Back/Forward, orbit hover/focus interactions, and mobile overflow. The visual test compares Home and `/projects` against committed desktop and mobile screenshots; it fails if any expected baseline is missing.
+Playwright starts both development servers, uses deterministic site-data fixture content, and checks the Home and `/projects` routes, the unknown-route redirect, About anchor navigation from both routes, direct hash URLs, Back/Forward, orbit hover/focus interactions, mobile overflow, the remote-load error page and its reload recovery, and the remote running standalone. The visual test compares Home, `/projects` and the standalone remote against committed desktop and mobile screenshots; it fails if any expected baseline is missing.
 
-Generate or update screenshot candidates only through the manual **Generate visual baselines** GitHub Actions workflow. The manual workflow and regular PR e2e job use the same pinned Playwright container (`mcr.microsoft.com/playwright:v1.66.1-noble`), browser version, viewport sizes, fixture data, and reduced-motion setting. Download the `visual-baseline-candidates-*` artifact, review the images, and copy accepted files into `e2e/portfolio.spec.ts-snapshots/` using Playwright's expected snapshot names (`home-desktop-chromium-linux.png`, `home-mobile-chromium-linux.png`, `projects-desktop-chromium-linux.png` and `projects-mobile-chromium-linux.png`). Commit accepted baselines with the related change; never update committed baselines automatically from a workflow or developer workstation. Manual candidate generation remains independent of committed snapshots, so it continues to work before baselines exist.
+Generate or update screenshot candidates only through the manual **Generate visual baselines** GitHub Actions workflow. The manual workflow and regular PR e2e job use the same pinned Playwright container (`mcr.microsoft.com/playwright:v1.66.1-noble`), browser version, viewport sizes, fixture data, and reduced-motion setting. Download the `visual-baseline-candidates-*` artifact, review the images, and copy accepted files into `e2e/portfolio.spec.ts-snapshots/` using Playwright's expected snapshot names (`home-desktop-chromium-linux.png`, `home-mobile-chromium-linux.png`, `projects-desktop-chromium-linux.png`, `projects-mobile-chromium-linux.png`, `remote-standalone-desktop-chromium-linux.png` and `remote-standalone-mobile-chromium-linux.png`). Commit accepted baselines with the related change; never update committed baselines automatically from a workflow or developer workstation. Manual candidate generation remains independent of committed snapshots, so it continues to work before baselines exist.
 
 The PR e2e job compares screenshots against committed baselines and fails on unexpected differences. On failure it uploads Playwright's actual, expected, and diff images together with the HTML report as `playwright-failure-artifacts-*`.
 
@@ -140,14 +140,14 @@ On a scheduled or manual run, the workflow:
 
 Configure these values as repository or environment secrets in GitHub; do not define them in tracked files. The standard Pages workflow also deploys on pushes to `main` or `master`.
 
-Pull requests targeting `main` or `master` run formatting checks, Angular tests, data-fetcher tests (using mocked HTTP responses), production builds for both applications, and checks that the Pages artifact contains the host and remote entry points. These pull-request checks do not call Apify or Contentful.
+Pull requests targeting `main` or `master` run formatting checks, Angular tests, data-fetcher tests (using mocked HTTP responses), tests of the host's remote URL configuration, production builds for both applications, and checks that the Pages artifact contains the host and remote entry points. These pull-request checks do not call Apify or Contentful.
 
 ## How Module Federation works here
 
-1. `projects/remote/webpack.config.js` exposes the `App` component as `./Component`.
-2. The host's `webpack.config.js` declares the remote as an ESM module. Locally it uses `http://localhost:4201/remoteEntry.js`; the GitHub Pages workflow supplies the production URL during the build.
-3. `src/app/app.routes.ts` uses a federated `import()` to load the exposed component when the `projects` route is requested.
-4. Angular dependencies are shared as singletons between host and remote.
+1. `projects/remote/webpack.config.js` exposes the `App` component as `./Component`. This is the remote's only supported API: `App` is the remote's standalone Angular component, with no inputs or outputs, and `src/remotes.d.ts` types it for the host. The host must not import anything else from the remote.
+2. The host's `webpack.config.js` declares the remote as an ESM module that is loaded with a dynamic `import()`, so the host still starts when the remote is unreachable. Development builds use `http://localhost:4201/remoteEntry.js`. Production builds take the URL from `MF_REMOTE_URL` (see [Build locally](#build-locally)); the GitHub Pages workflows supply it.
+3. `src/app/app.routes.ts` loads the exposed component when `/projects` is requested. If the remote entry or its chunks fail to load, for example because of a network error, a 404 or a shared-version mismatch, `/projects` shows an error message with a **Riprova** button that reloads the page, and the error is logged to the console. Home does not depend on the remote.
+4. Angular dependencies are shared as singletons between host and remote, with strict version checks.
 
 Change a project card in `projects/remote/src/app/app.html`: that content comes from the remote application, not the host template.
 
@@ -172,10 +172,22 @@ Both applications are styled with [Tailwind CSS v4](https://tailwindcss.com) uti
 
 ## Build locally
 
+Build the remote first, under the `/remote/` base path it is deployed to:
+
 ```bash
-npm run build -- --project remote
-npm run build -- --project mf-first-project
+npx ng build remote --configuration production --base-href /remote/
 ```
+
+Then build the host with the URL of that remote entry:
+
+```bash
+MF_REMOTE_URL=http://localhost:4201/remote/remoteEntry.js \
+  npx ng build mf-first-project --configuration production
+```
+
+`MF_REMOTE_URL` is embedded in the host bundle at build time; the browser does not read it at runtime. A production host build fails if it is unset or does not end in `/remote/remoteEntry.js`. Only development builds fall back to the local remote dev server.
+
+To try the result, serve the `dist/` directory on port `4201`, so the remote's standalone page is at `http://localhost:4201/remote/` and its entry at `http://localhost:4201/remote/remoteEntry.js`, and serve `dist/mf-first-project` on another port. The remote server must send `Access-Control-Allow-Origin`, because the host loads the remote's module scripts from a different origin.
 
 ## Deploy to GitHub Pages
 

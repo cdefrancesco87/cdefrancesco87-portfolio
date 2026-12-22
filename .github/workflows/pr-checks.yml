@@ -36,7 +36,7 @@ jobs:
         run: npm test -- --watch=false
 
       - name: Run script tests
-        run: node --test scripts/fetch-data.test.js scripts/check-remote-utilities.test.js
+        run: node --test scripts/fetch-data.test.js scripts/check-remote-utilities.test.js scripts/webpack-config.test.js
 
       - name: Determine Pages paths
         id: pages
