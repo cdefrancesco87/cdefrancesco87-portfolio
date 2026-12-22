@@ -96,7 +96,7 @@ src/app/
   app.ts, app.html     root component: sets the document title and renders the shell
   app.routes.ts        route table
   app.config.ts        router (hash location, anchor scrolling), HTTP, zoneless change detection
-  core/config/         profile constants: owner name, contact email and link, career start year
+  core/config/         profile constants (owner name, contact email and link, career start year) and the experience-years helper
   layout/              app-shell (header, route outlet, footer), site-header, site-footer
   shared/ui/atoms/     button, section-kicker
   features/site-data/  data-access (service, types, validation) and its UI
