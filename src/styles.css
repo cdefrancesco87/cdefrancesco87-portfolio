@@ -4,7 +4,10 @@
 @import '../theme/base.css';
 @import 'tailwindcss/utilities.css' layer(utilities) source('./');
 
-/* Centred page column shared by the header, main content and footer. */
+/*
+ * Centred page column shared by the header, main content and footer. Host only: the remote
+ * generates its own utilities and cannot use this one, so give it its own layout utilities.
+ */
 @utility container-page {
   width: min(70rem, calc(100% - 4rem));
   margin-inline: auto;

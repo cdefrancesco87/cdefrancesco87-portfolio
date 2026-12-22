@@ -51,7 +51,7 @@ Run the repository lint checks with:
 npm run lint
 ```
 
-This runs Prettier formatting checks, then ESLint, then a check that the remote's templates contain no bracketed Tailwind values (see [Styling and design tokens](#styling-and-design-tokens)). ESLint enforces Angular rules and application-layer dependency boundaries; the same command runs in the pull-request checks workflow.
+This runs Prettier formatting checks, then ESLint, then a check that the remote's templates and TypeScript contain no bracketed Tailwind values (see [Styling and design tokens](#styling-and-design-tokens)). ESLint enforces Angular rules and application-layer dependency boundaries; the same command runs in the pull-request checks workflow.
 
 ## End-to-end and visual tests
 
@@ -158,7 +158,8 @@ Both applications are styled with [Tailwind CSS v4](https://tailwindcss.com) uti
 - `theme/tokens.css` is the design-token contract between host and remote. Raw values (`--palette-*`) sit underneath semantic tokens (`--color-surface`, `--color-text`, `--color-accent`, font, type-size and radius tokens) that components use as utilities, for example `bg-surface` or `text-text-muted`. Both apps import the file at build time, and every token is emitted as a CSS custom property. Tokens are additive: never rename or remove one that a deployed remote may use.
 - `theme/base.css` holds the page reset and base styles. Only page owners import it: the host's `src/styles.css`, and the remote's `projects/remote/src/styles.css` when the remote runs standalone.
 - The host generates its utilities globally in `src/styles.css`. The remote generates its own inside its exposed component's stylesheet, `projects/remote/src/app/app.css`, because the remote's global stylesheet is not loaded when the host embeds it. Angular scopes those utilities to the remote, and the remote reads the token values from the host page, so a future theme (for example dark mode) applies to both.
-- In remote templates, use named tokens instead of bracketed arbitrary values such as `text-[0.5rem]`. Angular's emulated encapsulation corrupts selectors with escaped brackets, and the rule silently stops matching. Add the value to the `@theme inline` block in `projects/remote/src/app/app.css`; `npm run lint` rejects brackets there.
+- In remote templates, use named tokens instead of bracketed arbitrary values such as `text-[0.5rem]`. Angular's emulated encapsulation corrupts selectors with escaped brackets, and the rule silently stops matching. Add the value to the `@theme inline` block in `projects/remote/src/app/app.css`; `npm run lint` rejects brackets in the remote's templates and TypeScript, and the pull-request checks also scan the remote's production build for the selectors Angular mangles, which catches brackets the source check cannot see, such as those from `@apply`.
+- The remote's `anyComponentStyle` budget (12 kB warning, 16 kB error) holds its whole utility layer, which is about 11.6 kB. If a change crosses the warning, don't raise the budget again: generate the remote's utilities once in a shared stylesheet instead of in the component.
 - The orbit illustration keeps plain CSS in `src/app/app.css` and `src/styles.css`, because its geometry is driven by custom properties and keyframes.
 
 ## Customize the portfolio

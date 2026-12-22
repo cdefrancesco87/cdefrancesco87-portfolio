@@ -55,6 +55,9 @@ jobs:
       - name: Build remote micro frontend
         run: npx ng build remote --configuration production --base-href "${{ steps.pages.outputs.base_path }}/remote/"
 
+      - name: Check remote build for mangled selectors
+        run: node scripts/check-remote-utilities.js --build dist/remote
+
       - name: Build portfolio host
         run: npx ng build mf-first-project --configuration production --base-href "${{ steps.pages.outputs.base_path }}/"
         env:
