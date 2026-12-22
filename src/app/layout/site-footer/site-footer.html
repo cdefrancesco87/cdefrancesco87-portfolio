@@ -1,0 +1,17 @@
+<footer
+  class="container-page flex min-h-23 items-center justify-between gap-5 border-t border-border below-md:flex-wrap below-md:py-5"
+>
+  <a
+    class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent tracking-[-0.07em] text-text-muted"
+    routerLink="/"
+    >portfolio<span class="text-accent">.</span></a
+  >
+  <span class="text-caption text-text-muted below-xs:order-1 below-xs:basis-full"
+    >Progettato e sviluppato da {{ ownerName }}.</span
+  >
+  <a
+    class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent text-text-muted"
+    [href]="contactHref"
+    >Parliamone <span aria-hidden="true">↗</span></a
+  >
+</footer>

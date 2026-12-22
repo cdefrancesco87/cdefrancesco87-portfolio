@@ -56,6 +56,13 @@ test('shows and pauses the orbit card on pointer hover and keyboard focus', asyn
       ),
     )
     .toBe('paused');
+  await expect
+    .poll(() =>
+      designLabel.evaluate(
+        (element) => getComputedStyle(element.closest('.orbiting-label')!).zIndex,
+      ),
+    )
+    .toBe('10');
 
   await page.mouse.move(0, 0);
   await designLabel.focus();

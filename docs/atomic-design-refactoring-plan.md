@@ -15,7 +15,8 @@ The work must be incremental: every phase leaves both applications compiling, an
 | 1.5. Tailwind CSS and shared design tokens | Done (PR #12)      |
 | 2. Shared UI atoms                         | Done (PR #16)      |
 | 3. Site-data feature                       | Done (PR #17)      |
-| 4–7                                        | Not started        |
+| 4. Layout and home-page sections           | Done (PR #18)      |
+| 5–7                                        | Not started        |
 
 Update this table in the pull request that completes each phase.
 
