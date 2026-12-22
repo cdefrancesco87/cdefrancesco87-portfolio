@@ -1,0 +1,59 @@
+# Runs Claude Code when the repository owner mentions @claude in an issue or
+# pull request comment, a review or a review comment. Each request is an
+# Actions job, so its progress and any failure show up in the Actions tab, and
+# Claude keeps a progress comment updated on the issue or pull request.
+#
+# Needs one repository secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude
+# setup-token`, uses a Claude subscription) or ANTHROPIC_API_KEY (API billing).
+#
+# GitHub runs comment-triggered workflows from the default branch, so this file
+# only takes effect once it is on main.
+name: Claude Code
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    # Only the owner can trigger a run: anyone can comment on a public
+    # repository, and every run spends the owner's Claude usage.
+    if: |
+      (github.event_name == 'issue_comment' &&
+        contains(github.event.comment.body, '@claude') &&
+        github.event.comment.author_association == 'OWNER') ||
+      (github.event_name == 'pull_request_review_comment' &&
+        contains(github.event.comment.body, '@claude') &&
+        github.event.comment.author_association == 'OWNER') ||
+      (github.event_name == 'pull_request_review' &&
+        contains(github.event.review.body, '@claude') &&
+        github.event.review.author_association == 'OWNER')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read # lets Claude read CI results on pull requests
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          additional_permissions: |
+            actions: read
