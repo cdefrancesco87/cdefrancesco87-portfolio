@@ -6,7 +6,20 @@ Refactor the Angular portfolio into a maintainable structure inspired by Atomic 
 
 The work must be incremental: every phase leaves both applications compiling, and each user-visible change has tests. This plan includes an intentional routing change. It does not include migrating away from Webpack Module Federation or redesigning the portfolio content.
 
+## Progress
+
+| Phase                                      | Status             |
+| ------------------------------------------ | ------------------ |
+| 0. End-to-end and visual baselines         | Done (PRs #9, #10) |
+| 1. Boundaries, lint rules, style ownership | Done (PR #11)      |
+| 1.5. Tailwind CSS and shared design tokens | In review (PR #12) |
+| 2–7                                        | Not started        |
+
+Update this table in the pull request that completes each phase.
+
 ## Verified Current State
+
+The sections below describe the repository before Phase 0. Later phases changed parts of it; each phase section records what it changed.
 
 The repository currently has an Angular host and an Angular remote application, built and deployed together with Webpack Module Federation.
 
@@ -64,10 +77,10 @@ src/app/
       atoms/
         button/
         section-kicker/
-        skill-tag/
+        skill-tag/        # only with a second consumer (see Phase 2)
       molecules/
-        contact-actions/
-        skill-list/
+        contact-actions/  # only with a second consumer
+        skill-list/       # only with a second consumer
   features/
     site-data/
       data-access/
@@ -135,7 +148,7 @@ Each phase must leave the host and remote compiling. Do not begin a later phase 
 
 ### Phase 0: Add end-to-end and visual baselines before moving code
 
-- Add Playwright end-to-end tooling and a deterministic host/remote test setup. Playwright is not currently installed.
+- Add Playwright end-to-end tooling and a deterministic host/remote test setup. Playwright was not installed before this phase.
 - Capture reference screenshots of the current desktop and mobile layouts before component extraction. Generate baseline and later reference screenshots in the same pinned CI environment (same browser/Playwright versions, OS/container image, fonts, viewport, and stable test data); do not generate committed goldens on a developer workstation. Pause animations or use deterministic animation controls to avoid flaky image diffs.
 - Separate baseline generation from routine visual verification:
   - Add a dedicated manual workflow, for example `.github/workflows/visual-baselines.yml`, triggered by `workflow_dispatch`. Pin the runner/container image, Playwright package and browser versions; use deterministic fixture data and fixed viewport settings; start both host and remote; generate baseline screenshots without updating or committing repository files automatically; and upload them as a named, retained artifact. Document how a maintainer downloads, reviews, copies the generated images into the tracked Playwright snapshot directory, and commits them.
@@ -161,7 +174,7 @@ Replace hand-written component classes with Tailwind CSS v4 utilities built on o
 
 - **Tokens are the cross-application contract, not components.** `theme/tokens.css` at the workspace root is the single source of truth. Both apps import it at build time; nothing is shared at runtime through Module Federation. It replaces Tailwind's default palette with a curated `@theme static` set, so every token is always emitted as a CSS custom property even if the current app does not use it.
 - **Two token layers.** Raw palette values (`--palette-*`) are not exposed as utilities. Semantic tokens (`--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-accent`, plus fonts and recurring type sizes) are the only colour names components use. A future theme, such as dark mode, overrides only the semantic tokens under a selector; both apps follow at runtime without a rebuild.
-- **Host:** `src/styles.css` imports Tailwind (preflight and utilities, scanning only `src/`) and the tokens. Preflight's line-height default is set to `normal` through the theme, to keep today's typography.
+- **Host:** `src/styles.css` imports Tailwind (preflight and utilities, scanning only `src/`) and the tokens. `theme/base.css` wraps preflight and resets its `line-height: 1.5` on `html` to `normal`, to keep today's typography. Only page owners (the host, and the remote when standalone) import it.
 - **Remote:** the exposed component's stylesheet references the tokens without emitting them and generates its own utilities. Angular's emulated encapsulation scopes them to the remote, so the remote is self-contained and deploys independently: the host never scans remote source. The remote's standalone `styles.css` adds preflight and emits the tokens; the exposed component never includes preflight. Embedded, the remote reads the host's token values.
 - **Token compatibility:** tokens are additive. Do not rename or remove a token that a deployed remote may use; deprecate it first.
 - **No bracketed arbitrary values in the remote.** Angular's emulated encapsulation corrupts selectors containing escaped brackets (`.text-\[0\.5rem\]` becomes an unmatched placeholder), so such a rule silently stops applying. The remote names every one-off value in a local `@theme inline` block instead, `npm run lint` rejects bracketed values in the remote's templates and TypeScript, and CI scans the remote's production build for the mangled-selector placeholders, which catches the cases the source check cannot see. The host is unaffected because its utilities are global.
@@ -178,12 +191,14 @@ Replace hand-written component classes with Tailwind CSS v4 utilities built on o
 - Place these components in `shared/ui/atoms` or `shared/ui/molecules` according to their composition level.
 - Style them with Tailwind utilities and semantic tokens from Phase 1.5.
 - Keep home-specific content and sections out of `shared/ui`.
+- Decision from reviewing the current markup: extract `Button` (an attribute component on anchors, `a[appButton]`, with a `variant` input of `primary` or `secondary`) and `SectionKicker` (`app-section-kicker`, projected content). Each has two consumers in the host. Do not extract a skill tag, skill list or contact actions: each has a single consumer, and the remote's project tags belong to a separately built application. The `skill-tag/`, `skill-list/` and `contact-actions/` folders in the proposed structure stay unbuilt until a second consumer appears.
 
 **Exit criteria:** extracted components have focused tests and no core/feature/page/layout dependencies; both applications compile and existing screenshots remain equivalent.
 
 ### Phase 3: Organize the site-data feature
 
-- Move the service, data types, and validation under `features/site-data/data-access/`.
+- Move the service and data types under `features/site-data/data-access/`. The shape validation currently lives inside `site-data.service.ts`; move it into `site-data.validation.ts` with its own tests, without changing what it accepts or rejects.
+- Give each UI component its own folder (`ui/contentful-content/`, `ui/open-to-work-badge/`), following the file convention: `contentful-content.ts`, not `contentful-content.component.ts`.
 - Move Contentful rendering and the open-to-work badge under `features/site-data/ui/`.
 - Extract the Contentful-to-display transformation into focused helpers only if it improves testing or readability; preserve linked-entry/asset resolution and safe URL validation.
 - Keep service injection within the feature's data/UI boundary.
@@ -195,7 +210,7 @@ Replace hand-written component classes with Tailwind CSS v4 utilities built on o
 
 - Extract `layout/site-header/` and `layout/site-footer/`, but keep their placement in the existing root composition during this phase. Do not create a shell that owns the route outlet yet.
 - Create `pages/home/` and move the hero, orbit illustration, About section, and projects-section content into page-owned sections.
-- Keep each section's template, styles, and behavior cohesive. The orbit component owns orbit geometry, animation, hover cards, keyboard behavior, and reduced-motion handling. Move the home-specific orbit rules from `src/styles.css` into the orbit component's styles, keeping only genuinely global rules in the global stylesheet.
+- Keep each section's template, styles, and behavior cohesive. The orbit component owns orbit geometry, animation, hover cards, keyboard behavior, and reduced-motion handling. Move the orbit rules from `src/styles.css` (hover-card states) and `src/app/app.css` (geometry, keyframes, orbit media queries) into the orbit component's styles, keeping only genuinely global rules in the global stylesheet. The `:has()` hover-card rules work under emulated encapsulation only if every element they match is in the orbit component's own template; check this before moving them.
 - In this transitional phase, keep the projects section's heading, link, remote outlet, and federation note together. Home does not own project cards; the outlet remains inside this projects section.
 - Preserve the current route mapping and visible output exactly. Do not create `layout/app-shell/`, move the router outlet, or implement the new route mapping yet.
 
@@ -214,7 +229,7 @@ Change the host route model after component extraction. This is an intentional u
 - Keep the home projects heading and its link on `/`; do not render project cards or the federation note there. On `/projects`, render the accessible page heading and federation note in the host, outside and alongside the remote outlet; do not move either into or duplicate them inside the remote component.
 - Make the About anchor link work from either route. Use an Angular route link to `/` with the `about` fragment (rendered under hash routing as `/#/#about`) and configure anchor scrolling (`withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })`). The Home page must render the element with `id="about"`. From `/projects`, navigation must activate Home first and then scroll to About. Also handle activation when the current URL is already `/#/#about`: if the router treats it as same-URL navigation and does not emit a new navigation/anchor scroll, explicitly scroll the existing About target into view. Browser Back must restore the prior route/scroll state.
 - Update Playwright tests for the new contract: `/` shows the home sections and heading/link to `/projects`, but no project cards, remote gallery, or federation note; `/projects` shows the host-owned accessible heading and federation note outside the lazily loaded remote gallery, without home-only sections; shared header/footer remain on both; an unknown route redirects to Home without loading the remote; clicking About from `/projects` lands on Home and scrolls to the target; clicking About while already at `/#/#about` after scrolling away scrolls back to the About section; direct hash URLs and browser Back/Forward work.
-- Update reference screenshots after review to reflect the intentional route change, keeping the original baseline available for comparison/history.
+- Update reference screenshots to reflect the intentional route change. Generate them with the manual visual-baselines workflow, have a maintainer review them, and commit them in the Phase 5 pull request; git history keeps the previous baselines. Do not merge Phase 5 until a maintainer has reviewed the new screenshots.
 
 **Exit criteria:** all listed route, wildcard, and anchor e2e tests pass in CI; both host and remote build; the remote remains lazy and renders only on `/projects`; `/projects` has a host-owned accessible heading and federation note outside the remote component; the Home projects link targets the gallery route and Home has no project cards, remote gallery, or federation note; header/footer remain on both routes; hash routing works on GitHub Pages paths; no empty-route redirect remains.
 
@@ -244,7 +259,7 @@ Change the host route model after component extraction. This is an intentional u
 
 - Add an explicit remote-load error experience for network, 404, or version mismatch failures. Show an accessible message with a retry action, report the actual failure through the existing error reporting path (or console until one exists), and do not silently substitute an empty gallery. Retry must reload the current page so the browser requests the remote entry and chunks again; do not promise recovery by retrying a cached rejected dynamic import in place.
 - Add a deterministic Playwright recovery test: simulate the remote entry failing, assert the accessible error and retry control, restore the remote response, activate retry, and assert that the page reloads and the gallery is visible once the remote is available again.
-- Test the remote standalone at its own local URL and embedded in the host at `/projects`; verify it uses the intended styles in both contexts.
+- Test the remote standalone at its own local URL and embedded in the host at `/projects`; verify it uses the intended styles in both contexts. There is no standalone remote screenshot yet: add one through the visual-baselines workflow, reviewed like any new baseline.
 
 **Exit criteria:** both webpack builds succeed with strict version validation when correctly configured; a production host build without `MF_REMOTE_URL` fails with the expected clear error; development retains its localhost default; the existing exposed `App` contract remains unchanged, typed, and tested; local and Pages remote URLs are validated; failure and page-reload recovery are user-visible and the gallery recovery test passes; standalone and host-integrated styles both pass visual checks.
 
@@ -259,7 +274,7 @@ Change the host route model after component extraction. This is an intentional u
 ## Styling and Rendering Considerations
 
 - Angular's default emulated encapsulation scopes component styles, but host global CSS can still match remote elements. Avoid broad global selectors and test both standalone and embedded remote rendering.
-- The remote must not rely on host-only CSS variables, resets, or selectors. Define its required visual tokens locally or pass them through a deliberate, documented host contract.
+- The remote must not rely on host-only CSS variables, resets, or selectors. Its only dependency on the host's styling is the shared token contract in `theme/tokens.css` (see Phase 1.5), which it also emits itself when standalone. Illustration-only values stay in the remote's `@theme inline` block.
 - Check whether host-level stacking contexts, transforms, opacity, or overflow clip the remote or orbit cards. Keep overlay stacking scoped and intentional.
 - No `innerHTML` use exists today. If a future feature renders Contentful rich text as HTML, sanitize through Angular's supported mechanisms and test scripts, unsafe URLs, and embedded markup. Never trust raw CMS HTML.
 - The `anyComponentStyle` warning/error budgets are 6 kB/10 kB for the host and 12 kB/16 kB for the remote, whose single component stylesheet carries its whole utility layer (see Phase 1.5). Track generated component-style size for both applications; global styles are not counted by this component-style budget and should be tracked separately in emitted bundle-size checks, not used to hide oversized component styles.
@@ -277,10 +292,9 @@ For every phase:
 - Run Prettier and the new ESLint boundary rules.
 - Run unit tests, Playwright e2e tests, and visual screenshot comparisons relevant to the change.
 - Build host and remote independently using production configuration.
-- Verify that a production host build fails clearly when `MF_REMOTE_URL` is unset, succeeds when it is set, and that development alone uses the localhost fallback.
+- From Phase 6: verify that a production host build fails clearly when `MF_REMOTE_URL` is unset, succeeds when it is set, and that development alone uses the localhost fallback.
 - Verify remote loading from local development and the production-style `MF_REMOTE_URL`.
-- Verify `/`, `/projects`, anchor navigation from both routes, direct hash URLs, and Back/Forward behavior.
-- Verify shared header/footer on both routes and that the remote gallery appears only on `/projects`.
+- Before Phase 5: verify that `/` still redirects to `/#/projects` and the About anchor still works. From Phase 5: verify `/`, `/projects`, anchor navigation from both routes, direct hash URLs, Back/Forward behavior, shared header/footer on both routes, and that the remote gallery appears only on `/projects`.
 - Verify responsive states, orbit radii/orientation, hover-card pointer transfer, keyboard focus, and reduced-motion behavior.
 - Verify Contentful and availability UI in loading, loaded, and error states.
 - Verify the remote standalone and within the host, including CSS isolation and absence of clipping/stacking regressions.
