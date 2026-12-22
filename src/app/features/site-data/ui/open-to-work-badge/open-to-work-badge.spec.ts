@@ -43,6 +43,7 @@ describe('OpenToWorkBadge', () => {
   });
 
   it('hides the badge when the loaded site data marks the owner as unavailable', async () => {
+    const consoleError = vi.spyOn(console, 'error');
     const fixture = TestBed.createComponent(OpenToWorkBadge);
     fixture.detectChanges();
 
@@ -58,6 +59,7 @@ describe('OpenToWorkBadge', () => {
 
     await fixture.whenStable();
     expect(fixture.nativeElement.textContent.trim()).toBe('');
+    expect(consoleError).not.toHaveBeenCalled();
   });
 
   it('hides the badge when the site data fails to load', async () => {
