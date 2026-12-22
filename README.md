@@ -160,11 +160,11 @@ Both applications are styled with [Tailwind CSS v4](https://tailwindcss.com) uti
 - The host generates its utilities globally in `src/styles.css`. The remote generates its own inside its exposed component's stylesheet, `projects/remote/src/app/app.css`, because the remote's global stylesheet is not loaded when the host embeds it. Angular scopes those utilities to the remote, and the remote reads the token values from the host page, so a future theme (for example dark mode) applies to both.
 - In remote templates, use named tokens instead of bracketed arbitrary values such as `text-[0.5rem]`. Angular's emulated encapsulation corrupts selectors with escaped brackets, and the rule silently stops matching. Add the value to the `@theme inline` block in `projects/remote/src/app/app.css`; `npm run lint` rejects brackets in the remote's templates and TypeScript, and the pull-request checks also scan the remote's production build for the selectors Angular mangles, which catches brackets the source check cannot see, such as those from `@apply`.
 - The remote's `anyComponentStyle` budget (12 kB warning, 16 kB error) holds its whole utility layer, which is about 11.6 kB. If a change crosses the warning, don't raise the budget again: generate the remote's utilities once in a shared stylesheet instead of in the component.
-- The orbit illustration keeps plain CSS in `src/app/app.css` and `src/styles.css`, because its geometry is driven by custom properties and keyframes.
+- The orbit illustration keeps plain CSS in its component stylesheet, `src/app/pages/home/sections/orbit-illustration/orbit-illustration.css`, because its geometry is driven by custom properties and keyframes.
 
 ## Customize the portfolio
 
-- Edit the introduction, skills, and contact details in `src/app/app.html`.
+- Edit the introduction, skills, and contact details in the home page sections under `src/app/pages/home/sections/`, and the header and footer under `src/app/layout/`.
 - Edit layout and styling with Tailwind utilities in the templates; change colours, fonts, and type sizes in `theme/tokens.css`.
 - Replace the three sample projects in `projects/remote/src/app/app.html`.
 - Update the owner name, contact email, and career start year in `src/app/core/config/portfolio-profile.ts`.

@@ -1,24 +1,17 @@
 import { Component } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { CONTACT_URL, getExperienceYears, OWNER_NAME } from './core/config/portfolio-profile';
-import { ContentfulContent } from './features/site-data/ui/contentful-content/contentful-content';
-import { OpenToWorkBadge } from './features/site-data/ui/open-to-work-badge/open-to-work-badge';
-import { Button } from './shared/ui/atoms/button/button';
-import { SectionKicker } from './shared/ui/atoms/section-kicker/section-kicker';
+import { OWNER_NAME } from './core/config/portfolio-profile';
+import { SiteFooter } from './layout/site-footer/site-footer';
+import { SiteHeader } from './layout/site-header/site-header';
+import { Home } from './pages/home/home';
 
 @Component({
   host: { class: 'block min-h-screen' },
-  imports: [Button, ContentfulContent, OpenToWorkBadge, RouterLink, RouterOutlet, SectionKicker],
+  imports: [Home, SiteFooter, SiteHeader],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  readonly ownerName = OWNER_NAME;
-  readonly contactHref = CONTACT_URL;
-  readonly experienceYears = getExperienceYears();
-
   constructor(title: Title) {
     title.setTitle(`Portfolio | ${OWNER_NAME}`);
   }

@@ -1,0 +1,28 @@
+<header
+  class="container-page flex h-22 items-center justify-between border-b border-border below-xs:h-18"
+>
+  <a
+    class="text-[1.25rem] font-extrabold tracking-[-0.07em] text-text"
+    routerLink="/"
+    aria-label="Torna all'inizio"
+    >Portfolio di Claudio De Francesco<span class="text-accent">.</span></a
+  >
+  <nav class="flex items-center gap-8.5 below-xs:gap-3.5" aria-label="Navigazione principale">
+    <a
+      class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent text-text-muted below-xs:text-caption"
+      routerLink="/"
+      fragment="about"
+      >Chi sono</a
+    >
+    <a
+      class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent text-text-muted below-xs:text-caption"
+      routerLink="/projects"
+      >Progetti</a
+    >
+    <a
+      class="text-control font-semibold transition-[color] duration-160 ease-standard hover:text-accent rounded-full border border-border px-4 py-2.75 text-text below-xs:px-2.75 below-xs:py-2.25 below-xs:text-caption"
+      [href]="contactHref"
+      >Contattami <span aria-hidden="true">↗</span></a
+    >
+  </nav>
+</header>

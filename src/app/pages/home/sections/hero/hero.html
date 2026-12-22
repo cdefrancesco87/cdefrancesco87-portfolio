@@ -1,0 +1,35 @@
+<section
+  class="relative flex min-h-155 flex-col justify-center pt-16 pb-22 below-md:min-h-150 below-md:py-18"
+  aria-labelledby="hero-title"
+>
+  <p class="mb-7 flex items-center gap-2.5 text-kicker font-bold tracking-[0.13em] text-text-muted">
+    <app-open-to-work-badge />
+  </p>
+  <div class="relative">
+    <h1
+      id="hero-title"
+      class="relative z-1 max-w-190 text-[clamp(2.75rem,5.5vw,4.5rem)] font-[650] leading-[1.04] tracking-[-0.075em] below-lg:max-w-128 below-xs:text-[clamp(2.25rem,10vw,3.25rem)]"
+    >
+      <span class="text-accent">{{ ownerName }}</span>, sviluppatore web che trasforma idee in
+      prodotti che funzionano.
+    </h1>
+    <app-orbit-illustration />
+  </div>
+  <p class="relative z-1 mt-6 mb-4 max-w-127.5 text-[1rem] leading-[1.8] text-text-muted">
+    Sviluppo interfacce web veloci, accessibili e curate con Angular e TypeScript. Lavoro bene in
+    team, imparo in fretta e porto i progetti dal design al rilascio. Qui trovi cosa ho costruito e
+    come lavoro.
+  </p>
+  <div class="relative z-1 mt-4 flex flex-wrap gap-3">
+    <a appButton variant="primary" routerLink="/projects"
+      >Vedi i miei progetti <span aria-hidden="true">↗</span></a
+    >
+    <a appButton variant="secondary" [href]="contactHref">Parliamone</a>
+  </div>
+  <div
+    class="relative z-1 mt-15.5 flex items-center gap-2.5 text-[0.75rem] text-text-muted below-md:mt-11.5"
+  >
+    <span class="h-px w-6 bg-accent"></span>Pisa, Italia · Full remote o ibrido · Disponibile anche
+    per relocation
+  </div>
+</section>

@@ -1,0 +1,244 @@
+/*
+ * Orbit illustration. It stays as plain CSS: its geometry is driven by custom properties
+ * (radius, duration, phase) and paired rotation keyframes, and its hover cards depend on :has()
+ * across this template. Every element these selectors match is in this component's template, so
+ * the emulated encapsulation scopes them all. Keep each selector on one line: after a line break
+ * inside a selector, the encapsulation puts the scope attribute on the wrong compound and the rule
+ * silently stops matching.
+ */
+.hero-decoration {
+  position: absolute;
+  width: 25.625rem;
+  height: 25.625rem;
+  top: 50%;
+  right: -1.5rem;
+  transform: translateY(-50%);
+  opacity: 0.92;
+  --inner-orbit-radius: 5.9375rem;
+  --middle-orbit-radius: 9.0625rem;
+  --outer-orbit-radius: 12.1875rem;
+}
+
+.orbit {
+  position: absolute;
+  inset: 50%;
+  border: 0.0625rem solid var(--color-border-strong);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+  width: 11.875rem;
+  height: 11.875rem;
+}
+.orbit-two {
+  width: 18.125rem;
+  height: 18.125rem;
+}
+.orbit-three {
+  width: 24.375rem;
+  height: 24.375rem;
+}
+
+.orbit-core {
+  position: absolute;
+  inset: 50%;
+  width: 5.625rem;
+  height: 5.625rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
+  font-size: 4rem;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1rem 2.5rem #7869d044;
+}
+
+.orbit-star {
+  display: block;
+  transform: translateY(-0.1em);
+}
+
+.orbiting-label {
+  --r: var(--inner-orbit-radius);
+  --duration: 8s;
+  --phase: 0s;
+  position: absolute;
+  inset: 50%;
+  width: 0;
+  height: 0;
+  animation: orbit-rotation var(--duration) linear infinite var(--phase);
+}
+
+.label-orbit-two {
+  --r: var(--middle-orbit-radius);
+  --duration: 12.2105s;
+  --phase: -6.10525s;
+}
+
+.label-orbit-three {
+  --r: var(--outer-orbit-radius);
+  --duration: 16.4211s;
+  --phase: -4.105275s;
+}
+
+.orbit-label {
+  position: absolute;
+  top: calc(-1 * var(--r));
+  left: 0;
+  padding: 0.4375rem 0.625rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 6.1875rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(0turn);
+  animation: orbit-counter-rotation var(--duration) linear infinite var(--phase);
+}
+
+@keyframes orbit-counter-rotation {
+  to {
+    transform: translate(-50%, -50%) rotate(-1turn);
+  }
+}
+
+@keyframes orbit-rotation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (max-width: 70rem) {
+  .hero-decoration {
+    width: 20rem;
+    height: 20rem;
+    --inner-orbit-radius: 4.625rem;
+    --middle-orbit-radius: 7.0625rem;
+    --outer-orbit-radius: 9.5rem;
+  }
+
+  .orbit-one {
+    width: 9.25rem;
+    height: 9.25rem;
+  }
+  .orbit-two {
+    width: 14.125rem;
+    height: 14.125rem;
+  }
+  .orbit-three {
+    width: 19rem;
+    height: 19rem;
+  }
+}
+
+@media (max-width: 48.75rem) {
+  .hero-decoration {
+    display: none;
+  }
+}
+
+.hero-decoration:is(:hover, :focus-within) .orbiting-label,
+.hero-decoration:is(:hover, :focus-within) .orbit-label,
+.hero-decoration:is(:hover, :focus-within) .orbit-card {
+  animation-play-state: paused;
+}
+
+.hero-decoration {
+  z-index: 10;
+}
+
+.orbiting-label {
+  z-index: 1;
+}
+
+.orbiting-label:has(.orbit-label:hover, .orbit-label:focus-visible, .orbit-card:hover) {
+  z-index: 10;
+}
+
+.hero-decoration .orbit-label {
+  font-family: inherit;
+  cursor: help;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.orbit-card {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: min(15rem, 70vw);
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.1rem 1.25rem;
+  border: 0.0625rem solid #7769c866;
+  border-radius: 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 1rem 2.5rem #292a2c26;
+  text-align: left;
+  opacity: 0;
+  pointer-events: auto;
+  visibility: hidden;
+  scale: 0.94;
+  transform: translate(-50%, -50%) rotate(0turn);
+  animation: orbit-card-counter-rotation var(--duration) linear infinite var(--phase);
+  transition:
+    opacity 180ms ease,
+    scale 180ms ease,
+    visibility 180ms ease;
+}
+
+.hero-decoration .orbit-label:hover,
+.hero-decoration .orbit-label:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 1rem #7769c866;
+  outline: none;
+}
+
+.orbiting-label:has(.orbit-label:hover, .orbit-label:focus-visible, .orbit-card:hover) .orbit-card {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+}
+
+.orbit-card-title {
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.orbit-card-description {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@keyframes orbit-card-counter-rotation {
+  to {
+    transform: translate(-50%, -50%) rotate(-1turn);
+  }
+}
+
+/*
+ * Only the cards pause here. Before this stylesheet was scoped to the component, a global rule
+ * listed the labels too, but the scoped animation shorthand on .orbiting-label and .orbit-label
+ * outranked it, so the labels kept moving. Keep that behaviour until it is changed on purpose.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-card {
+    animation-play-state: paused;
+  }
+}
