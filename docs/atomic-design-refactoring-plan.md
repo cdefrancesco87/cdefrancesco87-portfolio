@@ -17,7 +17,8 @@ The work must be incremental: every phase leaves both applications compiling, an
 | 3. Site-data feature                       | Done (PR #17)      |
 | 4. Layout and home-page sections           | Done (PR #18)      |
 | 5. Intentional routing change              | Done (PR #19)      |
-| 6–7                                        | Not started        |
+| 6. Module Federation boundaries            | Done (PR #20)      |
+| 7. Document and close out                  | Not started        |
 
 Update this table in the pull request that completes each phase.
 
@@ -264,6 +265,13 @@ Change the host route model after component extraction. This is an intentional u
 - Add an explicit remote-load error experience for network, 404, or version mismatch failures. Show an accessible message with a retry action, report the actual failure through the existing error reporting path (or console until one exists), and do not silently substitute an empty gallery. Retry must reload the current page so the browser requests the remote entry and chunks again; do not promise recovery by retrying a cached rejected dynamic import in place.
 - Add a deterministic Playwright recovery test: simulate the remote entry failing, assert the accessible error and retry control, restore the remote response, activate retry, and assert that the page reloads and the gallery is visible once the remote is available again.
 - Test the remote standalone at its own local URL and embedded in the host at `/projects`; verify it uses the intended styles in both contexts. There is no standalone remote screenshot yet: add one through the visual-baselines workflow, reviewed like any new baseline.
+
+- Outcome:
+  - Shared dependencies stay on `shareAll`. Replacing it with an explicit list of the packages either app imports produced identical host and remote production builds, because webpack only emits shared chunks for packages that are imported. Both apps resolve `@angular/*` 22.3.4 from the same `node_modules`, and on `/projects` each Angular package is defined by exactly one loaded chunk.
+  - The host now loads the remote with `remoteType: 'import'`. The previous `module` type made `main.js` import `remoteEntry.js` statically, so an unreachable remote stopped the host from starting on every route, and no error page could render. Webpack needs `output.environment` to declare `import()` and async-function support for this, because Angular sets its target to `es2015`.
+  - `webpack.prod.config.js` rejects a missing `MF_REMOTE_URL`, or one that is not an http(s) URL ending in `/remote/remoteEntry.js`. `scripts/webpack-config.test.js` covers both configs and runs in the pull-request checks. The workflows derive the Pages remote URL and the host `--base-href` from the same base path.
+  - The remote-load error page lives in `pages/projects/remote-unavailable/`. The `Button` atom now also applies to native buttons (`button[appButton]`) for its retry action.
+  - The standalone remote screenshots are `remote-standalone-{desktop,mobile}`. An e2e test also compares the remote's card styles standalone and inside the host.
 
 **Exit criteria:** both webpack builds succeed with strict version validation when correctly configured; a production host build without `MF_REMOTE_URL` fails with the expected clear error; development retains its localhost default; the existing exposed `App` contract remains unchanged, typed, and tested; local and Pages remote URLs are validated; failure and page-reload recovery are user-visible and the gallery recovery test passes; standalone and host-integrated styles both pass visual checks.
 

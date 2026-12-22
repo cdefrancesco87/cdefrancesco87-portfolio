@@ -11,10 +11,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 text-control font-[650] transition-[translate,background] duration-160 ease-standard hover:-translate-y-0.5',
+      'inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-full px-5 text-control font-[650] transition-[translate,background] duration-160 ease-standard hover:-translate-y-0.5',
     '[class]': 'variantClasses()',
   },
-  selector: 'a[appButton]',
+  selector: 'a[appButton], button[appButton]',
   template: '<ng-content />',
 })
 export class Button {

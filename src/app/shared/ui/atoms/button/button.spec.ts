@@ -8,6 +8,7 @@ import { Button, ButtonVariant } from './button';
   template: `
     <a appButton [variant]="variant()" routerLink="/projects">Vedi i miei progetti</a>
     <a appButton variant="secondary" href="mailto:hello@example.com">Parliamone</a>
+    <button appButton variant="secondary" type="button">Riprova</button>
   `,
 })
 class ButtonHost {
@@ -28,7 +29,8 @@ describe('Button', () => {
     const [routeLink, mailLink] = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('a'),
     );
-    return { fixture, routeLink, mailLink };
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    return { fixture, routeLink, mailLink, button };
   }
 
   it('renders projected content on the anchor and keeps its href', () => {
@@ -40,19 +42,26 @@ describe('Button', () => {
     expect(mailLink.getAttribute('href')).toBe('mailto:hello@example.com');
   });
 
-  it('applies the shared button classes to every variant', () => {
-    const { routeLink, mailLink } = render();
+  it('renders projected content on a native button and keeps its type', () => {
+    const { button } = render();
 
-    for (const link of [routeLink, mailLink]) {
-      expect(link.classList).toContain('inline-flex');
-      expect(link.classList).toContain('min-h-12');
-      expect(link.classList).toContain('rounded-full');
-      expect(link.classList).toContain('hover:-translate-y-0.5');
+    expect(button.textContent).toBe('Riprova');
+    expect(button.getAttribute('type')).toBe('button');
+  });
+
+  it('applies the shared button classes to every variant and element', () => {
+    const { routeLink, mailLink, button } = render();
+
+    for (const element of [routeLink, mailLink, button]) {
+      expect(element.classList).toContain('inline-flex');
+      expect(element.classList).toContain('min-h-12');
+      expect(element.classList).toContain('rounded-full');
+      expect(element.classList).toContain('hover:-translate-y-0.5');
     }
   });
 
   it('applies the primary and secondary variant classes', () => {
-    const { routeLink, mailLink } = render();
+    const { routeLink, mailLink, button } = render();
 
     expect(Array.from(routeLink.classList)).toEqual(
       expect.arrayContaining(['bg-text', 'text-text-inverse', 'hover:bg-accent']),
@@ -62,6 +71,9 @@ describe('Button', () => {
       expect.arrayContaining(['border', 'border-border', 'text-text']),
     );
     expect(mailLink.classList).not.toContain('bg-text');
+    expect(Array.from(button.classList)).toEqual(
+      expect.arrayContaining(['border', 'border-border', 'text-text']),
+    );
   });
 
   it('replaces the variant classes when the variant changes', () => {

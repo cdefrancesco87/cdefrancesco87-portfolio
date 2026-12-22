@@ -12,10 +12,13 @@ const siteDataFixture = {
 
 const projectCards = ['Landing page creativa', 'Dashboard personale', 'App per le abitudini'];
 const federationNote = /micro frontend indipendente, caricato a runtime con Module Federation/;
+const remoteStandaloneUrl = 'http://localhost:4201/';
+const remoteEntry = '**/remoteEntry.js';
 
 const visualPages = [
-  { name: 'home', url: '/#/' },
-  { name: 'projects', url: '/#/projects' },
+  { name: 'home', url: '/#/', ready: expectHomeWithSiteData },
+  { name: 'projects', url: '/#/projects', ready: expectProjects },
+  { name: 'remote-standalone', url: remoteStandaloneUrl, ready: expectStandaloneRemote },
 ];
 
 const visualViewports = [
@@ -56,6 +59,31 @@ async function expectHome(page: Page) {
   }
   await expect(page.getByText(federationNote)).toHaveCount(0);
   await expect(gallery(page)).toHaveCount(0);
+}
+
+async function expectHomeWithSiteData(page: Page) {
+  await expect(page.getByText('Disponibile da subito')).toBeVisible();
+  await expectHome(page);
+}
+
+async function expectStandaloneRemote(page: Page) {
+  for (const card of projectCards) {
+    await expect(page.locator('app-root').getByRole('heading', { name: card })).toBeVisible();
+  }
+}
+
+function firstCardStyles(page: Page, root: string) {
+  return page
+    .locator(root)
+    .getByRole('heading', { name: projectCards[0] })
+    .evaluate((heading) => {
+      const card = heading.closest('article')!;
+      const properties = ['font-family', 'font-size', 'color', 'line-height'];
+      return [heading, card].map((element) => {
+        const style = getComputedStyle(element);
+        return properties.map((property) => style.getPropertyValue(property));
+      });
+    });
 }
 
 async function expectProjects(page: Page) {
@@ -207,6 +235,59 @@ test('keeps both routes within a mobile viewport', async ({ page }) => {
   }
 });
 
+test('keeps Home working when the remote is unreachable', async ({ page }) => {
+  await page.route(remoteEntry, (route) => route.abort());
+
+  await page.goto('/#/');
+
+  await expectSharedLayout(page);
+  await expectHomeWithSiteData(page);
+});
+
+test('shows a retry when the remote fails and recovers it with a page reload', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.route(remoteEntry, (route) => route.abort());
+
+  await page.goto('/#/projects');
+
+  await expect(page.getByRole('alert')).toHaveText('Non è stato possibile caricare i progetti.');
+  const retry = page.getByRole('button', { name: 'Riprova' });
+  await expect(retry).toBeVisible();
+  await expect(gallery(page)).toHaveCount(0);
+  await expectSharedLayout(page);
+  expect(errors).toContainEqual(expect.stringContaining('Unable to load the projects remote'));
+
+  await page.unroute(remoteEntry);
+  // A window property does not survive a reload, so its absence afterwards proves Riprova
+  // reloaded the page instead of retrying the import in place.
+  await page.evaluate(() => ((window as { beforeRetry?: boolean }).beforeRetry = true));
+  await retry.click();
+
+  await expectProjects(page);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as { beforeRetry?: boolean }).beforeRetry)).toBe(
+    undefined,
+  );
+});
+
+test('renders the remote standalone with the same card styles as inside the host', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/#/projects');
+  await expectProjects(page);
+  const embedded = await firstCardStyles(page, 'app-projects app-root');
+
+  await page.goto(remoteStandaloneUrl);
+  await expectStandaloneRemote(page);
+  await expect(page.locator('app-shell')).toHaveCount(0);
+
+  expect(await firstCardStyles(page, 'app-root')).toEqual(embedded);
+});
+
 test('captures deterministic desktop and mobile visual baselines @visual', async ({
   page,
 }, testInfo) => {
@@ -215,12 +296,7 @@ test('captures deterministic desktop and mobile visual baselines @visual', async
   for (const visualPage of visualPages) {
     await page.setViewportSize(visualViewports[0].viewport);
     await page.goto(visualPage.url);
-    if (visualPage.name === 'home') {
-      await expect(page.getByText('Disponibile da subito')).toBeVisible();
-      await expectHome(page);
-    } else {
-      await expectProjects(page);
-    }
+    await visualPage.ready(page);
 
     for (const { name, viewport } of visualViewports) {
       const fileName = `${visualPage.name}-${name}.png`;
