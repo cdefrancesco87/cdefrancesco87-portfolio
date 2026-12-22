@@ -284,7 +284,7 @@ Change the host route model after component extraction. This is an intentional u
 - Remove transitional composition and unused files only after reference and dependency checks.
 - Review the complete diff for unrelated changes.
 
-- Outcome: the README documents the host structure, routes and anchor behaviour; Phase 6 documented the remote contract and remote URL configuration. A reference check found no unused host files and no references to removed paths. The root `App` stays as a thin component that sets the document title and renders `layout/app-shell/`, which owns the only router outlet. The remote's empty route table (`projects/remote/src/app/app.routes.ts`) is part of the remote's standalone bootstrap, outside this host refactor, and is left as is.
+- Outcome: the README documents the host structure, routes and anchor behaviour; Phase 6 documented the remote contract and remote URL configuration. A reference check found no unused host files and no references to removed paths. The root `App` stays as a thin component that sets the document title and renders `layout/app-shell/`, which owns the primary router outlet. The only other outlet is the child outlet in `pages/projects/` that hosts the lazily loaded remote. The remote's empty route table (`projects/remote/src/app/app.routes.ts`) is part of the remote's standalone bootstrap, outside this host refactor, and is left as is.
 
 **Exit criteria:** README matches the code; no transitional outlet or duplicate page composition remains; lint, unit tests, Playwright, host build, remote build, and visual checks pass.
 

@@ -96,7 +96,7 @@ src/app/
   app.ts, app.html     root component: sets the document title and renders the shell
   app.routes.ts        route table
   app.config.ts        router (hash location, anchor scrolling), HTTP, zoneless change detection
-  core/config/         owner name, contact email and career start year
+  core/config/         profile constants: owner name, contact email and link, career start year
   layout/              app-shell (header, route outlet, footer), site-header, site-footer
   shared/ui/atoms/     button, section-kicker
   features/site-data/  data-access (service, types, validation) and its UI
@@ -105,13 +105,13 @@ src/app/
   pages/projects/      the Projects page and its remote-unavailable error state
 ```
 
-`app.ts` and `app.routes.ts` are the only files that compose these layers. ESLint (`eslint.config.mjs`) enforces the dependency directions: `core` and `shared` import only from themselves, features import only `core`, `shared` and their own folder, `layout` imports `core`, `shared` and `layout`, and pages import `core`, `shared` and features. The remote under `projects/remote/` is a separate application outside these rules.
+`app.ts` and `app.routes.ts` are the only files that compose these layers. ESLint (`eslint.config.mjs`) enforces the dependency directions: `core` and `shared` import only from themselves, features import only `core`, `shared` and their own folder, `layout` imports `core`, `shared` and `layout`, and pages import `core`, `shared` and features. So a page cannot import another page or `layout`, and a feature cannot import another feature. The remote under `projects/remote/` is a separate application outside these rules.
 
-| URL             | Renders                                                                                                                                                                                           |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/#/`           | Home: hero, orbit illustration, About (`id="about"`) and a projects section with a link to `/projects`. It never loads the remote gallery.                                                        |
-| `/#/projects`   | The Projects page: a host `Progetti` heading and federation note, with the remote gallery lazily loaded between them. If the remote fails to load, an error message with **Riprova** replaces it. |
-| any other route | Redirects to Home.                                                                                                                                                                                |
+| URL             | Renders                                                                                                                                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/#/`           | Home: the hero (with the open-to-work badge and the orbit illustration), About (`id="about"`, with the Contentful posts) and a projects section with a link to `/projects`. It never loads the remote gallery. |
+| `/#/projects`   | The Projects page: a host `Progetti` heading and federation note, with the remote gallery lazily loaded between them. If the remote fails to load, an error message with **Riprova** replaces it.              |
+| any other route | Redirects to Home.                                                                                                                                                                                             |
 
 The header and footer come from `layout/app-shell/` and appear on every route. The header's **Chi sono** link is a route link to `/` with the `about` fragment (`/#/#about`). Anchor scrolling is enabled, so the link works from `/projects` (it opens Home, then scrolls to About) and scrolls back to About when clicked again on `/#/#about`. Scroll position restoration is also enabled, so Back and Forward return to the previous route and scroll position.
 
