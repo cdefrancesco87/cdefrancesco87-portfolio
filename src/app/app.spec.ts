@@ -4,8 +4,8 @@ import { signal } from '@angular/core';
 import { of } from 'rxjs';
 import { App } from './app';
 import { CAREER_START_YEAR, CONTACT_EMAIL, OWNER_NAME } from './core/config/portfolio-profile';
-import { SiteDataService } from './site-data/site-data.service';
-import { SiteDataState } from './site-data/site-data.types';
+import { SiteDataService } from './features/site-data/data-access/site-data.service';
+import { SiteDataState } from './features/site-data/data-access/site-data.types';
 
 describe('App', () => {
   beforeEach(async () => {

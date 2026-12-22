@@ -2,9 +2,9 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { SiteDataService } from './site-data.service';
-import { SiteData, SiteDataState } from './site-data.types';
-import { ContentfulContent } from './contentful-content.component';
+import { SiteDataService } from '../../data-access/site-data.service';
+import { SiteData, SiteDataState } from '../../data-access/site-data.types';
+import { ContentfulContent } from './contentful-content';
 
 describe('ContentfulContent', () => {
   const siteDataState = signal<SiteDataState>({ status: 'loading' });
@@ -60,6 +60,17 @@ describe('ContentfulContent', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(
       'Caricamento contenuti',
     );
+  });
+
+  it('shows an alert when the site data fails to load', () => {
+    siteDataState.set({ status: 'error' });
+    siteDataState$.next({ status: 'error' });
+    const fixture = TestBed.createComponent(ContentfulContent);
+    fixture.detectChanges();
+
+    const alert = (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]');
+    expect(alert?.textContent?.trim()).toBe('Contenuti non disponibili al momento.');
+    expect((fixture.nativeElement as HTMLElement).querySelector('article')).toBeNull();
   });
 });
 
