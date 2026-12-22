@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { CONTACT_URL, getExperienceYears, OWNER_NAME } from './core/config/portfolio-profile';
+import { ContentfulContent } from './features/site-data/ui/contentful-content/contentful-content';
+import { OpenToWorkBadge } from './features/site-data/ui/open-to-work-badge/open-to-work-badge';
 import { Button } from './shared/ui/atoms/button/button';
 import { SectionKicker } from './shared/ui/atoms/section-kicker/section-kicker';
-import { ContentfulContent } from './site-data/contentful-content.component';
-import { OpenToWorkBadge } from './site-data/open-to-work-badge.component';
 
 @Component({
   host: { class: 'block min-h-screen' },

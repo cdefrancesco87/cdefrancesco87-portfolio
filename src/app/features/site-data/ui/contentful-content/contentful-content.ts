@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
-import { ContentfulAsset, ContentfulEntry } from './site-data.types';
-import { SiteDataService } from './site-data.service';
+import { ContentfulAsset, ContentfulEntry } from '../../data-access/site-data.types';
+import { SiteDataService } from '../../data-access/site-data.service';
 
 interface DisplayField {
   name: string;
@@ -125,7 +125,7 @@ function toDisplayField(
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AsyncPipe],
   selector: 'app-contentful-content',
-  templateUrl: './contentful-content.component.html',
+  templateUrl: './contentful-content.html',
 })
 export class ContentfulContent {
   readonly state$ = inject(SiteDataService).state$;

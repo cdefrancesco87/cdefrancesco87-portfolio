@@ -19,7 +19,6 @@ const boundarySettings = {
     { type: 'core', pattern: 'src/app/core' },
     { type: 'shared', pattern: 'src/app/shared' },
     { type: 'feature', pattern: 'src/app/features/*', capture: ['featureName'] },
-    { type: 'legacy-feature', pattern: 'src/app/site-data' },
     { type: 'layout', pattern: 'src/app/layout' },
     { type: 'page', pattern: 'src/app/pages/*' },
   ],
@@ -39,7 +38,7 @@ const dependencyRules = {
         {
           from: { file: { categories: 'host-composition-root' } },
           allow: [
-            { to: { element: { types: ['core', 'shared', 'feature', 'legacy-feature'] } } },
+            { to: { element: { types: ['core', 'shared', 'feature'] } } },
             { to: { element: { types: ['layout', 'page'] } } },
             { to: { file: { categories: 'host-composition-root' } } },
           ],
@@ -72,13 +71,6 @@ const dependencyRules = {
             },
           ],
           message: 'A feature may depend on core, shared UI, or itself, but not another feature.',
-        },
-        {
-          from: { element: { type: 'legacy-feature' } },
-          allow: {
-            to: { element: { types: ['core', 'shared', 'legacy-feature'] } },
-          },
-          message: 'A feature may not depend on another feature or an upper application layer.',
         },
         {
           from: { element: { type: 'layout' } },
