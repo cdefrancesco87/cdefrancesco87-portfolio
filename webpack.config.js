@@ -19,6 +19,10 @@ const config = withModuleFederationPlugin({
 
 // Angular sets webpack's target to es2015, so webpack does not assume import() or async
 // functions, which the `import` remote type needs. Every browser Angular supports has both.
-config.output.environment = { dynamicImport: true, asyncFunction: true };
+config.output.environment = {
+  ...config.output.environment,
+  dynamicImport: true,
+  asyncFunction: true,
+};
 
 module.exports = config;
