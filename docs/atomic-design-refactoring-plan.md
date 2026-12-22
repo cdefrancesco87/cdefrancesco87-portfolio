@@ -13,7 +13,8 @@ The work must be incremental: every phase leaves both applications compiling, an
 | 0. End-to-end and visual baselines         | Done (PRs #9, #10) |
 | 1. Boundaries, lint rules, style ownership | Done (PR #11)      |
 | 1.5. Tailwind CSS and shared design tokens | Done (PR #12)      |
-| 2–7                                        | Not started        |
+| 2. Shared UI atoms                         | Done (PR #16)      |
+| 3–7                                        | Not started        |
 
 Update this table in the pull request that completes each phase.
 
