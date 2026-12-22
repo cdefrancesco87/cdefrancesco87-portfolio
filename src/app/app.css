@@ -1,184 +1,8 @@
-:host {
-  display: block;
-  min-height: 100vh;
-}
-
-.site-header,
-main,
-.site-footer {
-  width: min(70rem, calc(100% - 4rem));
-  margin-inline: auto;
-}
-
-.site-header {
-  height: 5.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 0.0625rem solid var(--line);
-}
-
-.wordmark {
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.07em;
-  text-decoration: none;
-}
-
-.wordmark span {
-  color: var(--accent);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 2.125rem;
-}
-
-nav a,
-.site-footer a {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-nav a:hover,
-.site-footer a:hover,
-.text-link:hover {
-  color: var(--accent);
-}
-
-nav .nav-contact {
-  color: var(--ink);
-  border: 0.0625rem solid var(--line);
-  border-radius: 62.4375rem;
-  padding: 0.6875rem 1rem;
-}
-
-.hero {
-  min-height: 38.75rem;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 4rem 5.5rem;
-}
-
-.eyebrow,
-.section-kicker {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin: 0 0 1.75rem;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
-.hero h1 {
-  position: relative;
-  z-index: 1;
-  max-width: 47.5rem;
-  margin-bottom: 0;
-  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
-  font-weight: 650;
-  letter-spacing: -0.075em;
-  line-height: 1.04;
-}
-
-.hero-title-row {
-  position: relative;
-}
-
-.hero h1 span,
-h2 span {
-  color: var(--accent);
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 31.875rem;
-  margin-top: 1.5rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.hero-actions {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.button {
-  min-height: 3rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border-radius: 62.4375rem;
-  padding: 0 1.25rem;
-  font-size: 0.82rem;
-  font-weight: 650;
-  text-decoration: none;
-  transition:
-    transform 160ms ease,
-    background 160ms ease;
-}
-
-.button:hover {
-  transform: translateY(-0.125rem);
-}
-
-.button-primary {
-  color: #fff;
-  background: var(--ink);
-}
-
-.button-primary:hover {
-  background: var(--accent);
-}
-
-.button-secondary {
-  color: var(--ink);
-  border: 0.0625rem solid var(--line);
-}
-
-.hero-note {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin-top: 3.875rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-.note-line {
-  width: 1.5rem;
-  height: 0.0625rem;
-  background: var(--accent);
-}
-
+/*
+ * Orbit illustration. It stays as plain CSS: its geometry is driven by custom properties
+ * (radius, duration, phase) and paired rotation keyframes that utilities would not express
+ * clearly. Phase 4 moves it into the orbit component.
+ */
 .hero-decoration {
   position: absolute;
   width: 25.625rem;
@@ -195,7 +19,7 @@ h2 span {
 .orbit {
   position: absolute;
   inset: 50%;
-  border: 0.0625rem solid #dcd8d0;
+  border: 0.0625rem solid var(--color-border-strong);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -221,8 +45,8 @@ h2 span {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #fff;
-  background: var(--accent);
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
   font-size: 4rem;
   line-height: 1;
   transform: translate(-50%, -50%);
@@ -262,10 +86,10 @@ h2 span {
   top: calc(-1 * var(--r));
   left: 0;
   padding: 0.4375rem 0.625rem;
-  border: 0.0625rem solid var(--line);
+  border: 0.0625rem solid var(--color-border);
   border-radius: 6.1875rem;
-  color: var(--muted);
-  background: var(--paper);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -287,10 +111,6 @@ h2 span {
 }
 
 @media (max-width: 70rem) {
-  .hero h1 {
-    max-width: 32rem;
-  }
-
   .hero-decoration {
     width: 20rem;
     height: 20rem;
@@ -313,162 +133,8 @@ h2 span {
   }
 }
 
-.about {
-  display: block;
-  padding: 5.25rem 0;
-  border-top: 0.0625rem solid var(--line);
-}
-
-.about-content {
-  width: 100%;
-  margin-top: 1.5rem;
-}
-
-h2 {
-  margin-bottom: 1.125rem;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 620;
-  letter-spacing: -0.065em;
-  line-height: 1.1;
-}
-
-.about-content p {
-  max-width: none;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.skills {
-  margin-top: 1.5rem;
-}
-
-.skills span {
-  border: 0.0625rem solid var(--line);
-  border-radius: 6.1875rem;
-  padding: 0.5rem 0.75rem;
-  color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-
-.work {
-  padding: 4.875rem 0 5.625rem;
-  border-top: 0.0625rem solid var(--line);
-}
-
-.work-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 2.125rem;
-}
-
-.work-heading h2 {
-  margin: 0.875rem 0 0;
-}
-
-.text-link {
-  margin-bottom: 0.4375rem;
-  color: var(--ink);
-  font-size: 0.8rem;
-  font-weight: 650;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-.federation-note {
-  margin: 1.625rem 0 0;
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
-.federation-note span {
-  margin-right: 0.3125rem;
-  color: var(--accent);
-}
-
-.site-footer {
-  min-height: 5.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  border-top: 0.0625rem solid var(--line);
-}
-
-.site-footer > span {
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
 @media (max-width: 48.75rem) {
-  .site-header,
-  main,
-  .site-footer {
-    width: min(100% - 2.5rem, 37.5rem);
-  }
-
-  .hero {
-    min-height: 37.5rem;
-    padding-block: 4.5rem;
-  }
-
   .hero-decoration {
     display: none;
-  }
-  .hero-note {
-    margin-top: 2.875rem;
-  }
-
-  .about {
-    padding: 3.75rem 0;
-  }
-
-  .work {
-    padding: 3.75rem 0;
-  }
-
-  .site-footer {
-    flex-wrap: wrap;
-    padding-block: 1.25rem;
-  }
-}
-
-@media (max-width: 30rem) {
-  .site-header {
-    height: 4.5rem;
-  }
-
-  nav {
-    gap: 0.875rem;
-  }
-
-  nav a {
-    font-size: 0.72rem;
-  }
-
-  nav .nav-contact {
-    padding: 0.5625rem 0.6875rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.25rem, 10vw, 3.25rem);
-  }
-
-  .work-heading {
-    align-items: start;
-    flex-direction: column;
-  }
-
-  .site-footer > span {
-    order: 1;
-    flex-basis: 100%;
   }
 }

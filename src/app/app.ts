@@ -6,6 +6,7 @@ import { ContentfulContent } from './site-data/contentful-content.component';
 import { OpenToWorkBadge } from './site-data/open-to-work-badge.component';
 
 @Component({
+  host: { class: 'block min-h-screen' },
   imports: [ContentfulContent, OpenToWorkBadge, RouterLink, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',

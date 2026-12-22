@@ -35,8 +35,8 @@ jobs:
       - name: Run tests
         run: npm test -- --watch=false
 
-      - name: Run data fetcher tests
-        run: node --test scripts/fetch-data.test.js
+      - name: Run script tests
+        run: node --test scripts/fetch-data.test.js scripts/check-remote-utilities.test.js
 
       - name: Determine Pages paths
         id: pages
@@ -54,6 +54,9 @@ jobs:
 
       - name: Build remote micro frontend
         run: npx ng build remote --configuration production --base-href "${{ steps.pages.outputs.base_path }}/remote/"
+
+      - name: Check remote build for mangled selectors
+        run: node scripts/check-remote-utilities.js --build dist/remote
 
       - name: Build portfolio host
         run: npx ng build mf-first-project --configuration production --base-href "${{ steps.pages.outputs.base_path }}/"

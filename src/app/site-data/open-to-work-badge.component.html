@@ -3,8 +3,11 @@
   @switch (siteDataState.status) {
     @case ('loaded') {
       @if (siteDataState.data.openToWork) {
-        <div class="open-to-work-badge">
-          <span class="status-dot"></span> Disponibile da subito · Full remote o ibrido
+        <div
+          class="inline-flex items-center gap-2.5 px-2 py-1 text-[0.65rem] tracking-[0.04em] text-success"
+        >
+          <span class="status-dot size-1.75 flex-none rounded-full bg-success-indicator"></span>
+          Disponibile da subito · Full remote o ibrido
         </div>
       }
     }

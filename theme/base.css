@@ -1,0 +1,32 @@
+/*
+ * Page-level base styles shared by every application that owns the page: the host, and the
+ * remote when it runs standalone. Never import it into a component stylesheet: an embedded
+ * remote must not reset the host page.
+ */
+@import 'tailwindcss/preflight.css' layer(base);
+
+@layer base {
+  html {
+    min-width: 20rem;
+    /* Preflight defaults to 1.5; the design is set on the browser's normal line height. */
+    line-height: normal;
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+    background: var(--color-surface);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 20rem;
+    color: var(--color-text);
+  }
+
+  ::selection {
+    color: var(--color-text-inverse);
+    background: var(--color-accent);
+  }
+}

@@ -49,10 +49,10 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(`${OWNER_NAME},`);
-    expect(compiled.querySelector('.open-to-work-badge')?.textContent).toContain(
+    expect(compiled.querySelector('app-open-to-work-badge')?.textContent).toContain(
       'Disponibile da subito',
     );
-    expect(compiled.querySelector('.about-content p')?.textContent).toContain(
+    expect(compiled.querySelector('#about p')?.textContent).toContain(
       `${new Date().getFullYear() - CAREER_START_YEAR} anni di esperienza nel campo informatico`,
     );
     expect(document.title).toBe(`Portfolio | ${OWNER_NAME}`);

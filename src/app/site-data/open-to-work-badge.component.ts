@@ -5,6 +5,7 @@ import { SiteDataService } from './site-data.service';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AsyncPipe],
+  host: { class: 'contents' },
   selector: 'app-open-to-work-badge',
   styleUrl: './open-to-work-badge.component.css',
   templateUrl: './open-to-work-badge.component.html',

@@ -155,10 +155,28 @@ Each phase must leave the host and remote compiling. Do not begin a later phase 
 
 **Exit criteria:** boundary rules are enforced; the profile values have a single source of truth and focused tests; global and component style ownership is documented, with home-specific orbit styles remaining in `src/styles.css` until the orbit component is extracted in Phase 4; both builds pass without introducing a new CSS budget warning.
 
+### Phase 1.5: Adopt Tailwind CSS and shared design tokens
+
+Replace hand-written component classes with Tailwind CSS v4 utilities built on one shared token theme, before any components are extracted, so Phase 2 onward builds on utilities and no CSS is moved twice.
+
+- **Tokens are the cross-application contract, not components.** `theme/tokens.css` at the workspace root is the single source of truth. Both apps import it at build time; nothing is shared at runtime through Module Federation. It replaces Tailwind's default palette with a curated `@theme static` set, so every token is always emitted as a CSS custom property even if the current app does not use it.
+- **Two token layers.** Raw palette values (`--palette-*`) are not exposed as utilities. Semantic tokens (`--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-accent`, plus fonts and recurring type sizes) are the only colour names components use. A future theme, such as dark mode, overrides only the semantic tokens under a selector; both apps follow at runtime without a rebuild.
+- **Host:** `src/styles.css` imports Tailwind (preflight and utilities, scanning only `src/`) and the tokens. Preflight's line-height default is set to `normal` through the theme, to keep today's typography.
+- **Remote:** the exposed component's stylesheet references the tokens without emitting them and generates its own utilities. Angular's emulated encapsulation scopes them to the remote, so the remote is self-contained and deploys independently: the host never scans remote source. The remote's standalone `styles.css` adds preflight and emits the tokens; the exposed component never includes preflight. Embedded, the remote reads the host's token values.
+- **Token compatibility:** tokens are additive. Do not rename or remove a token that a deployed remote may use; deprecate it first.
+- **No bracketed arbitrary values in the remote.** Angular's emulated encapsulation corrupts selectors containing escaped brackets (`.text-\[0\.5rem\]` becomes an unmatched placeholder), so such a rule silently stops applying. The remote names every one-off value in a local `@theme inline` block instead, `npm run lint` rejects bracketed values in the remote's templates and TypeScript, and CI scans the remote's production build for the mangled-selector placeholders, which catches the cases the source check cannot see. The host is unaffected because its utilities are global.
+- Keep bespoke CSS only where utilities would be less clear: the orbit geometry, keyframes, and the `:has()` hover-card states. That CSS uses token variables. Illustration-only colours in the remote mock-ups stay local to the remote.
+- **Remote style budget.** The remote's component stylesheet is now the remote's entire style payload (its utility layer). It grew from 4.7 kB to about 11.6 kB minified (1.5 kB to 2.7 kB gzipped), so the remote's `anyComponentStyle` budget is 12 kB warning and 16 kB error. The host budget is unchanged at 6 kB and 10 kB. That leaves under 1 kB of headroom on purpose: if the remote crosses the warning, or grows into several components, generate its utilities once rather than per component instead of raising the budget again.
+- Tailwind's `hover:` variants apply only on devices that support hover (`@media (hover: hover)`); hover states no longer stick after a tap on touch screens.
+- No visual change in this phase. Values that nearly but not exactly match a token (for example the remote's `#7969cf` against the accent `#7769c8`) keep their exact values. Unifying them is a separate, reviewed visual change with new CI baselines.
+
+**Exit criteria:** no component-specific class remains where a utility expresses the same style; both apps import the same token file; the remote renders correctly standalone and embedded; both production builds pass without new style-budget warnings; lint, unit, e2e, and CI visual comparisons pass against the existing baselines.
+
 ### Phase 2: Extract only genuinely reusable shared UI
 
 - Extract a button, section kicker, skill tag, contact action group, or skill list only if it has multiple actual consumers or a clear independently testable presentation responsibility.
 - Place these components in `shared/ui/atoms` or `shared/ui/molecules` according to their composition level.
+- Style them with Tailwind utilities and semantic tokens from Phase 1.5.
 - Keep home-specific content and sections out of `shared/ui`.
 
 **Exit criteria:** extracted components have focused tests and no core/feature/page/layout dependencies; both applications compile and existing screenshots remain equivalent.
@@ -244,7 +262,7 @@ Change the host route model after component extraction. This is an intentional u
 - The remote must not rely on host-only CSS variables, resets, or selectors. Define its required visual tokens locally or pass them through a deliberate, documented host contract.
 - Check whether host-level stacking contexts, transforms, opacity, or overflow clip the remote or orbit cards. Keep overlay stacking scoped and intentional.
 - No `innerHTML` use exists today. If a future feature renders Contentful rich text as HTML, sanitize through Angular's supported mechanisms and test scripts, unsafe URLs, and embedded markup. Never trust raw CMS HTML.
-- The `anyComponentStyle` warning/error budgets are configured as 6 kB/10 kB for both apps. The host stylesheet has recently exceeded the warning threshold slightly. Track generated component-style size for both applications; global styles are not counted by this component-style budget and should be tracked separately in emitted bundle-size checks, not used to hide oversized component styles.
+- The `anyComponentStyle` warning/error budgets are 6 kB/10 kB for the host and 12 kB/16 kB for the remote, whose single component stylesheet carries its whole utility layer (see Phase 1.5). Track generated component-style size for both applications; global styles are not counted by this component-style budget and should be tracked separately in emitted bundle-size checks, not used to hide oversized component styles.
 
 ## Future Work: Webpack Builder Deprecation
 

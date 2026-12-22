@@ -2,38 +2,57 @@
 @if (siteDataState) {
   @switch (siteDataState.status) {
     @case ('loading') {
-      <p class="contentful-status" role="status">Caricamento contenuti…</p>
+      <p class="mt-4 mb-[1em] text-[0.875rem] text-text-muted" role="status">
+        Caricamento contenuti…
+      </p>
     }
     @case ('error') {
-      <p class="contentful-status" role="alert">Contenuti non disponibili al momento.</p>
+      <p class="mt-4 mb-[1em] text-[0.875rem] text-text-muted" role="alert">
+        Contenuti non disponibili al momento.
+      </p>
     }
     @case ('loaded') {
       @if (siteDataState.data.contentful.items.length > 0) {
         @let entries = includedEntries();
         @let assets = includedAssets();
-        <div class="contentful-content" aria-live="polite">
+        <div class="mt-9 grid gap-4" aria-live="polite">
           @for (entry of siteDataState.data.contentful.items; track entry.id) {
-            <article class="contentful-entry">
-              <header class="contentful-entry-header">
-                <p class="contentful-entry-type">
+            <article
+              class="min-w-0 overflow-hidden rounded-card border border-border bg-[color-mix(in_srgb,var(--color-surface)_78%,white)] p-[clamp(1.125rem,3vw,1.75rem)] shadow-[0_0.75rem_2rem_rgb(35_31_25_/_4%)]"
+            >
+              <header class="mb-5">
+                <p class="mb-2 text-[0.64rem] font-[750] tracking-[0.12em] text-accent uppercase">
                   {{ fieldLabel(entry.contentTypeId ?? 'Articolo') }}
                 </p>
                 @if (publishedDate(entry); as date) {
-                  <time [attr.datetime]="date">{{ formattedDate(date) }}</time>
+                  <time class="mb-2 block text-[0.75rem] text-text-muted" [attr.datetime]="date">{{
+                    formattedDate(date)
+                  }}</time>
                 }
-                <h3>{{ heading(entry, entries, assets) }}</h3>
+                <h3
+                  class="mt-[1em] mb-2 text-[clamp(1.35rem,3vw,1.75rem)] font-[650] leading-[1.15] tracking-[-0.045em] text-text"
+                >
+                  {{ heading(entry, entries, assets) }}
+                </h3>
                 @if (summary(entry); as description) {
-                  <p class="contentful-entry-summary">{{ description }}</p>
+                  <p class="text-[0.95rem] leading-[1.65] text-text-muted">{{ description }}</p>
                 }
               </header>
               @for (field of fields(entry, entries, assets); track field.name) {
-                <section class="contentful-field">
-                  <h4>{{ fieldLabel(field.name) }}</h4>
+                <section class="mt-4 text-text-muted">
+                  <h4 class="mb-1.5 text-kicker font-bold tracking-[0.08em] text-text uppercase">
+                    {{ fieldLabel(field.name) }}
+                  </h4>
                   @if (field.value) {
-                    <p>{{ field.value }}</p>
+                    <p class="text-[0.875rem] leading-[1.75] wrap-anywhere">{{ field.value }}</p>
                   }
                   @for (image of field.images; track image.url) {
-                    <img [src]="image.url" [alt]="image.alt" loading="lazy" />
+                    <img
+                      class="mt-3 block max-h-88 w-full rounded-media border border-border bg-surface-muted object-cover object-center"
+                      [src]="image.url"
+                      [alt]="image.alt"
+                      loading="lazy"
+                    />
                   }
                 </section>
               }
@@ -44,5 +63,5 @@
     }
   }
 } @else {
-  <p class="contentful-status" role="status">Caricamento contenuti…</p>
+  <p class="mt-4 mb-[1em] text-[0.875rem] text-text-muted" role="status">Caricamento contenuti…</p>
 }

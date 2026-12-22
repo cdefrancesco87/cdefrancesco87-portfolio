@@ -1,0 +1,73 @@
+/*
+ * Shared design-token contract for the host and the remote.
+ *
+ * Both applications import this file at build time; nothing here is shared at runtime through
+ * Module Federation. `@theme static` emits every token as a CSS custom property, even if the
+ * current application does not use it, so an embedded remote can always read the host's values.
+ *
+ * Two layers:
+ * - `--palette-*`: raw values. They are not Tailwind utilities; use them only to define tokens.
+ * - Semantic tokens (`--color-*`, `--font-*`, `--text-*`, `--radius-*`): the only names that
+ *   components use. A theme (for example dark mode) overrides these under a selector.
+ *
+ * Compatibility: tokens are additive. Never rename or remove a token a deployed remote may use;
+ * deprecate it first.
+ */
+
+@layer theme {
+  :root {
+    --palette-stone-50: #fbfaf7;
+    --palette-stone-100: #eeece7;
+    --palette-stone-200: #e8e6e1;
+    --palette-stone-300: #dcd8d0;
+    --palette-gray-500: #77787a;
+    --palette-gray-900: #292a2c;
+    --palette-violet-500: #7769c8;
+    --palette-green-400: #79b89a;
+    --palette-green-700: #397454;
+    --palette-white: #fff;
+  }
+}
+
+@theme static {
+  --*: initial;
+
+  --spacing: 0.25rem;
+
+  --color-surface: var(--palette-stone-50);
+  --color-text: var(--palette-gray-900);
+  --color-text-muted: var(--palette-gray-500);
+  --color-surface-muted: var(--palette-stone-100);
+  --color-border: var(--palette-stone-200);
+  --color-border-strong: var(--palette-stone-300);
+  --color-accent: var(--palette-violet-500);
+  --color-text-inverse: var(--palette-white);
+  --color-success: var(--palette-green-700);
+  --color-success-indicator: var(--palette-green-400);
+
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: Georgia, serif;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Recurring text roles. One-off illustration sizes stay as arbitrary values. */
+  --text-kicker: 0.68rem;
+  --text-caption: 0.72rem;
+  --text-control: 0.82rem;
+
+  --radius-media: 0.75rem;
+  --radius-card: 1rem;
+
+  --ease-standard: ease;
+}
+
+/* Breakpoints are max-width queries, matching the existing responsive design. */
+@custom-variant below-lg (@media (max-width: 70rem));
+@custom-variant below-md (@media (max-width: 48.75rem));
+@custom-variant below-sm (@media (max-width: 42.5rem));
+@custom-variant below-xs (@media (max-width: 30rem));
